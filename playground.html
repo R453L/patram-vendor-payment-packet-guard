@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patram Vendor Payment Packet Guard - Interactive Validator</title>
+<meta name="description" content="Three-way match autopilot for MSME vendor payments. Patram 1.5 reads the packet in the BharatGen Playground; deterministic rules decide PAY, REVIEW or HOLD. This page runs the validator live in your browser.">
+<style>
+  :root{
+    --ink:#17202b; --muted:#5b6b7c; --line:#d8e0e8; --paper:#f7f9fb;
+    --card:#ffffff; --accent:#1b4f72; --accent-soft:#e8eef5;
+    --pay:#14632e; --pay-soft:#eaf4ec; --hold:#b42318; --hold-soft:#fdecea;
+    --review:#92400e; --review-soft:#fef3c7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  header{background:linear-gradient(135deg,#10263c,#1b4f72);color:#fff;padding:2.2rem 1rem 1.8rem}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 1rem}
+  header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;opacity:.85;margin:0 0 .4rem}
+  header h1{margin:0 0 .5rem;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15}
+  header p{margin:0;max-width:46rem;opacity:.94}
+  .honest{background:#fff7e0;border:1px solid #e8c766;border-radius:10px;padding:.8rem 1rem;margin:1.2rem auto 0;max-width:1060px}
+  .honest strong{color:#7a5200}
+  main{padding:1.2rem 0 3rem}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin:1.2rem 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+  .stat b{display:block;font-size:1.55rem;color:var(--accent)}
+  .stat span{color:var(--muted);font-size:.9rem}
+  .presets{display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0 .4rem}
+  .presets button{cursor:pointer;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);border-radius:999px;padding:.5rem 1rem;font-size:.95rem;font-weight:600}
+  .presets button:hover,.presets button.active{background:var(--accent);color:#fff}
+  .preset-note{color:var(--muted);margin:.3rem 0 1rem;min-height:1.5em}
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;align-items:start}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem}
+  .card h2{margin:.1rem 0 .8rem;font-size:1.1rem}
+  .doc{border-top:3px solid var(--accent);margin-top:1rem;padding-top:.6rem}
+  .doc:first-of-type{margin-top:0}
+  .doc h3{margin:0 0 .5rem;font-size:.95rem;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem .8rem}
+  label{font-size:.82rem;color:var(--muted);display:block}
+  input,select{width:100%;margin-top:.2rem;padding:.45rem .55rem;border:1px solid var(--line);border-radius:8px;font-size:.98rem;color:var(--ink);background:#fff}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .verdict{border-radius:14px;padding:1.1rem 1.2rem;border:1.5px solid var(--line);background:var(--card);position:sticky;top:1rem}
+  .verdict .decision{font-size:2.6rem;font-weight:800;letter-spacing:.04em;line-height:1}
+  .verdict.pay{border-color:var(--pay);background:var(--pay-soft)} .verdict.pay .decision{color:var(--pay)}
+  .verdict.hold{border-color:var(--hold);background:var(--hold-soft)} .verdict.hold .decision{color:var(--hold)}
+  .verdict.review{border-color:#d9a441;background:var(--review-soft)} .verdict.review .decision{color:var(--review)}
+  .verdict p{margin:.5rem 0}
+  .reasons{margin:.4rem 0;padding-left:1.2rem}
+  .reasons code{background:rgba(255,255,255,.65);padding:.05rem .35rem;border-radius:5px;font-size:.85em}
+  .checks{list-style:none;margin:.8rem 0 0;padding:0;font-size:.92rem}
+  .checks li{padding:.32rem 0;border-top:1px dashed var(--line);display:flex;gap:.55rem}
+  .checks .mark{font-weight:800;flex:0 0 1.1em;text-align:center}
+  .checks li.ok .mark{color:var(--pay)} .checks li.bad .mark{color:var(--hold)}
+  .checks li.warn .mark{color:var(--review)}
+  .small{font-size:.88rem;color:var(--muted)}
+  .links{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0}
+  .links a{border:1px solid var(--accent);color:var(--accent);text-decoration:none;border-radius:8px;padding:.5rem .9rem;font-weight:600;background:var(--card)}
+  .links a:hover{background:var(--accent-soft)}
+  footer{border-top:1px solid var(--line);padding:1.2rem 0 2rem;color:var(--muted);font-size:.9rem}
+  table{border-collapse:collapse;width:100%;font-size:.93rem}
+  th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+  th{background:var(--accent-soft)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">BharatGen Patram 1.5 - Track 1, Paperwork on autopilot</p>
+    <h1>Pay only what arrived</h1>
+    <p>A three-way match autopilot for MSME vendor payments. Patram 1.5 reads the tax invoice, purchase order and goods receipt note. Deterministic rules then decide <strong>PAY</strong>, <strong>REVIEW</strong> or <strong>HOLD</strong>, always with a named reason. The model reads; it never decides payment.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="honest" role="note">
+    <strong>Honest label:</strong> Patram extraction was measured in the BharatGen Playground on 2026-12-25 (24 labelled synthetic packets, 10 credits per packet). This page does not call Patram. It runs the same deterministic validator live in your browser on the extracted fields, so you can break a packet yourself and watch the verdict change. Edit any field below.
+  </div>
+
+  <section class="stats" aria-label="Measured results">
+    <div class="stat"><b>24/24</b><span>decision accuracy, Playground labelled set</span></div>
+    <div class="stat"><b>24/24</b><span>reason accuracy</span></div>
+    <div class="stat"><b>552/552</b><span>extracted fields correct</span></div>
+    <div class="stat"><b>0</b><span>dangerous PAY errors</span></div>
+    <div class="stat"><b>5/24</b><span>totals-only baseline, 12 wrong PAY</span></div>
+  </section>
+
+  <main>
+    <h2 style="margin-bottom:.2rem">Try the packet guard</h2>
+    <p class="small" style="margin-top:0">Pick a preset, then change any number. HOLD beats REVIEW beats PAY. A missing or illegible field abstains to REVIEW instead of guessing.</p>
+    <div class="presets" id="presets"></div>
+    <p class="preset-note" id="presetNote"></p>
+
+    <div class="grid">
+      <form class="card" id="packetForm" autocomplete="off">
+        <h2>Extracted packet fields</h2>
+
+        <div class="doc"><h3>Tax invoice</h3><div class="fields">
+          <label>Vendor<input name="vendor" type="text"></label>
+          <label>Invoice no<input name="invoice_no" type="text"></label>
+          <label>PO ref on invoice<input name="po_ref" type="text"></label>
+          <label>Invoice date<input name="invoice_date" type="date"></label>
+          <label>Qty invoiced<input name="qty_invoiced" type="number" step="any"></label>
+          <label>Unit price (invoice) INR<input name="unit_price_invoice" type="number" step="any"></label>
+          <label>Subtotal INR<input name="subtotal" type="number" step="any"></label>
+          <label>GST rate %<input name="gst_rate_pct" type="number" step="any"></label>
+          <label>GST amount INR<input name="gst_amount" type="number" step="any"></label>
+          <label>Grand total INR<input name="grand_total" type="number" step="any"></label>
+          <label>Currency<input name="currency" type="text"></label>
+          <label>Signature present
+            <select name="signature_present"><option value="yes">yes</option><option value="no">no</option><option value="">unknown / illegible</option></select></label>
+        </div></div>
+
+        <div class="doc"><h3>Purchase order</h3><div class="fields">
+          <label>PO vendor<input name="po_vendor" type="text"></label>
+          <label>PO no<input name="po_no" type="text"></label>
+          <label>PO date<input name="po_date" type="date"></label>
+          <label>Qty ordered<input name="qty_ordered" type="number" step="any"></label>
+          <label>Unit price (PO) INR<input name="unit_price_po" type="number" step="any"></label>
+          <label>PO total INR<input name="po_total" type="number" step="any"></label>
+        </div></div>
+
+        <div class="doc"><h3>Goods receipt note</h3><div class="fields">
+          <label>GRN PO ref<input name="grn_po_ref" type="text"></label>
+          <label>GRN date<input name="grn_date" type="date"></label>
+          <label>Qty received<input name="qty_received" type="number" step="any"></label>
+          <label>Goods damaged
+            <select name="goods_damaged"><option value="no">no</option><option value="yes">yes</option><option value="">unknown / illegible</option></select></label>
+          <label>Handwritten note (verbatim)<input name="handwritten_note" type="text" placeholder="e.g. qty checked 80 only"></label>
+          <label>Qty stated in note<input name="annotation_qty_received" type="number" step="any" placeholder="blank if none"></label>
+        </div></div>
+        <p class="small">Clear a field to simulate an illegible value: the reader returns null and the packet abstains to REVIEW. Damaged goods HOLD here, matching the shipped Playground workflow; the local labelled set scored that case REVIEW and the safer HOLD was kept.</p>
+      </form>
+
+      <section class="verdict" id="verdictBox" aria-live="polite">
+        <div class="decision" id="decision">-</div>
+        <p id="decisionText"></p>
+        <ul class="reasons" id="reasons"></ul>
+        <p class="small" id="checkCount"></p>
+        <ul class="checks" id="checks"></ul>
+      </section>
+    </div>
+
+    <h2 style="margin-top:2rem">What was measured</h2>
+    <table>
+      <tr><th>Set</th><th>Cases</th><th>Result</th><th>Dangerous PAY</th></tr>
+      <tr><td>Playground labelled (Patram 1.5 extraction)</td><td>24</td><td>decision 24/24, reason 24/24, fields 552/552</td><td>0</td></tr>
+      <tr><td>Adversarial local validator set</td><td>18</td><td>18/18</td><td>0</td></tr>
+      <tr><td>Harder images in Playground (blur, stamp, rotation, dark, multi-line, handwriting)</td><td>6</td><td>4 true values, 1 REVIEW, 1 HOLD after Parse fix</td><td>0 after fix</td></tr>
+      <tr><td>Totals-only baseline on the same 24</td><td>24</td><td>5/24</td><td>12 wrong PAY</td></tr>
+    </table>
+    <p class="small">Honest limits: the 24 cases were written by the rules author, so 24/24 proves self-consistency, not generalisation. Duplicate detection needs batch state and is in the local validator, not a single workflow run. Full detail is in the writeup and results file linked below.</p>
+
+    <nav class="links" aria-label="Project files">
+      <a href="writeup_2page.pdf">Writeup (PDF)</a>
+      <a href="results.json">Measured results (JSON)</a>
+      <a href="patram_schema.json">Extraction schema</a>
+      <a href="prototype.py">Validator source (Python)</a>
+      <a href="evaluate.py">Evaluation script</a>
+      <a href="README.md">README</a>
+      <a href="https://youtu.be/Ex6k3NBli_s" rel="noopener">Demo video</a>
+    </nav>
+  </main>
+</div>
+
+<footer><div class="wrap">Synthetic packets only, no real identity or bank data. Built for the BharatGen Patram 1.5 challenge, Track 1. Extraction measured in the BharatGen Playground; this page runs the deterministic validator.</div></footer>
+
+<script>
+"use strict";
+/* Deterministic three-way match validator.
+   Port of validate_packet() in prototype.py, with one stated change:
+   damaged goods HOLD, matching the shipped Playground workflow rules.
+   HOLD: money would move on wrong or duplicate paper.
+   REVIEW: a person must look, the system abstains.
+   PAY: every check passed. */
+var REQUIRED = ["vendor","invoice_no","po_ref","po_no","invoice_date","po_date",
+  "qty_invoiced","qty_ordered","qty_received","unit_price_invoice",
+  "unit_price_po","subtotal","gst_rate_pct","gst_amount","grand_total","currency"];
+var TOL = 1.00;          /* rupees, rounding tolerance for printed totals */
+var PRICE_TOL_PCT = 0.5; /* unit price drift allowed against the PO */
+var REASON_TEXT = {
+  all_checks_passed: "Every check passed. Safe to pay.",
+  unit_price_above_po: "Unit price on the invoice is above the PO price.",
+  unit_price_differs_from_po: "Unit price differs from the PO price.",
+  invoiced_more_than_received: "Invoiced quantity is more than the quantity received.",
+  invoiced_more_than_ordered: "Invoiced quantity is more than the quantity ordered.",
+  nothing_received: "Nothing was received yet.",
+  grand_total_exceeds_po_total: "Grand total exceeds the PO total.",
+  subtotal_arithmetic_error: "Subtotal does not equal qty times unit price.",
+  gst_amount_error: "GST amount does not match the stated GST rate.",
+  grand_total_arithmetic_error: "Grand total does not equal subtotal plus GST.",
+  po_ref_mismatch: "Invoice cites a different PO.",
+  grn_po_mismatch: "Goods receipt cites a different PO.",
+  currency_not_inr: "Invoice currency is not INR.",
+  invoice_before_po: "Invoice is dated before the purchase order.",
+  grn_before_po: "Goods receipt is dated before the purchase order.",
+  signature_missing: "Signature is missing on the invoice.",
+  signature_unknown: "Signature could not be read.",
+  goods_reported_damaged: "Goods were reported damaged at receipt. Hold payment while the claim is open.",
+  goods_condition_unknown: "Goods condition could not be read.",
+  vendor_name_differs_from_po: "Vendor name differs from the PO vendor.",
+  unusual_gst_rate: "Unusual GST rate, a person should confirm it.",
+  annotation_qty_contradicts_grn: "Handwritten note quantity contradicts the goods receipt.",
+  handwritten_annotation_present: "A handwritten annotation is present and needs a person to read it."
+};
+function num(v){
+  if (v === null || v === undefined || v === "") return null;
+  var n = Number(String(v).replace(/rs\.?|inr|,|\s/gi, ""));
+  return isFinite(n) ? n : null;
+}
+function normRef(v){ return v ? String(v).toUpperCase().replace(/[^A-Z0-9]/g, "") : null; }
+function normName(v){
+  var drop = {pvt:1,ltd:1,limited:1,private:1,company:1,co:1,the:1};
+  return String(v || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+    .filter(function(w){ return w && !drop[w]; }).join(" ");
+}
+function nameSimilar(a, b){
+  var x = normName(a), y = normName(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  var xs = x.split(" "), ys = y.split(" ");
+  var shared = xs.filter(function(w){ return ys.indexOf(w) !== -1; }).length;
+  return shared / Math.max(xs.length, ys.length) >= 0.6;
+}
+function parseDate(v){
+  if (!v) return null;
+  var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = String(v).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  var d = new Date(v);
+  return isNaN(d) ? null : d;
+}
+function validatePacket(f){
+  var hold = [], review = [], checks = [];
+  function check(label, ok, kind){
+    checks.push({label: label, ok: !!ok, kind: kind || (ok ? "ok" : "bad")});
+    return !!ok;
+  }
+  var qi = num(f.qty_invoiced), qo = num(f.qty_ordered), qr = num(f.qty_received);
+  var pi = num(f.unit_price_invoice), pp = num(f.unit_price_po);
+  var subtotal = num(f.subtotal), gstRate = num(f.gst_rate_pct);
+  var gstAmt = num(f.gst_amount), grand = num(f.grand_total), poTotal = num(f.po_total);
+
+  var note = (f.handwritten_note || "").trim();
+  var aq = num(f.annotation_qty_received);
+  if (aq !== null && qr !== null && aq !== qr){
+    hold.push("annotation_qty_contradicts_grn");
+    check("Handwritten note agrees with goods receipt", false);
+  } else if (note){
+    review.push("handwritten_annotation_present");
+    check("No unread handwritten annotation", false, "warn");
+  }
+
+  var missing = REQUIRED.filter(function(k){
+    var v = f[k];
+    return v === null || v === undefined || String(v).trim() === "";
+  });
+  if (!check("All required fields read (none blank or illegible)", missing.length === 0, missing.length ? "warn" : "ok")){
+    review.push("missing_or_illegible:" + missing.join(","));
+  }
+
+  var cur = (f.currency || "").trim().toUpperCase();
+  var curOk = !cur || ["INR","RS","RS.","RUPEES","RUPEE"].indexOf(cur) !== -1;
+  if (!check("Currency is INR", curOk)) hold.push("currency_not_inr");
+
+  if (f.po_ref && f.po_no && !check("Invoice PO ref matches PO number", normRef(f.po_ref) === normRef(f.po_no)))
+    hold.push("po_ref_mismatch");
+  if (f.grn_po_ref && f.po_no && !check("Goods receipt PO ref matches PO number", normRef(f.grn_po_ref) === normRef(f.po_no)))
+    hold.push("grn_po_mismatch");
+  if (!f.grn_po_ref){ review.push("missing_or_illegible:grn_po_ref"); check("Goods receipt PO ref read", false, "warn"); }
+
+  if (qi !== null && qo !== null && !check("Qty invoiced is not more than qty ordered", qi <= qo))
+    hold.push("invoiced_more_than_ordered");
+  if (qi !== null && qr !== null && !check("Qty invoiced is not more than qty received", qi <= qr))
+    hold.push("invoiced_more_than_received");
+  if (qr !== null && qr === 0){ hold.push("nothing_received"); check("Something was received", false); }
+
+  if (pi !== null && pp !== null && pp !== 0){
+    var drift = Math.abs(pi - pp) / pp * 100;
+    if (!check("Unit price matches PO within 0.5 percent", drift <= PRICE_TOL_PCT))
+      hold.push(pi > pp ? "unit_price_above_po" : "unit_price_differs_from_po");
+  }
+  if (qi !== null && pi !== null && subtotal !== null &&
+      !check("Subtotal equals qty times unit price", Math.abs(qi * pi - subtotal) <= TOL))
+    hold.push("subtotal_arithmetic_error");
+  if (subtotal !== null && gstRate !== null && gstAmt !== null &&
+      !check("GST amount matches stated rate", Math.abs(subtotal * gstRate / 100 - gstAmt) <= TOL))
+    hold.push("gst_amount_error");
+  if (subtotal !== null && gstAmt !== null && grand !== null &&
+      !check("Grand total equals subtotal plus GST", Math.abs(subtotal + gstAmt - grand) <= TOL))
+    hold.push("grand_total_arithmetic_error");
+  if (grand !== null && poTotal !== null &&
+      !check("Grand total does not exceed PO total", grand <= poTotal + TOL))
+    hold.push("grand_total_exceeds_po_total");
+
+  [["qty_invoiced",qi],["unit_price_invoice",pi],["subtotal",subtotal],["grand_total",grand]]
+    .forEach(function(pair){
+      if (pair[1] !== null && pair[1] <= 0){
+        hold.push("nonpositive_" + pair[0]);
+        check(pair[0].replace(/_/g, " ") + " is positive", false);
+      }
+    });
+
+  if (gstRate !== null && !check("GST rate is a standard slab (0, 5, 12, 18, 28)", [0,5,12,18,28].indexOf(gstRate) !== -1, "warn"))
+    review.push("unusual_gst_rate");
+
+  var invD = parseDate(f.invoice_date), poD = parseDate(f.po_date), grnD = parseDate(f.grn_date);
+  if (invD && poD && !check("Invoice date is not before PO date", invD >= poD))
+    hold.push("invoice_before_po");
+  if (grnD && poD && !check("Goods receipt date is not before PO date", grnD >= poD, "warn"))
+    review.push("grn_before_po");
+
+  if (f.vendor && f.po_vendor &&
+      !check("Vendor name matches PO vendor", nameSimilar(f.vendor, f.po_vendor), "warn"))
+    review.push("vendor_name_differs_from_po");
+
+  if (f.signature_present === false || f.signature_present === "no"){
+    review.push("signature_missing"); check("Signature present on invoice", false, "warn");
+  } else if (f.signature_present === null || f.signature_present === undefined || f.signature_present === ""){
+    review.push("signature_unknown"); check("Signature present on invoice", false, "warn");
+  } else check("Signature present on invoice", true);
+
+  if (f.goods_damaged === true || f.goods_damaged === "yes"){
+    hold.push("goods_reported_damaged"); check("Goods received undamaged", false);
+  } else if (f.goods_damaged === null || f.goods_damaged === undefined || f.goods_damaged === ""){
+    review.push("goods_condition_unknown"); check("Goods received undamaged", false, "warn");
+  } else check("Goods received undamaged", true);
+
+  var passed = checks.filter(function(c){ return c.ok; }).length;
+  if (hold.length) return {decision:"HOLD", reasons:hold.concat(review), checks:checks, passed:passed, run:checks.length};
+  if (review.length) return {decision:"REVIEW", reasons:review, checks:checks, passed:passed, run:checks.length};
+  return {decision:"PAY", reasons:["all_checks_passed"], checks:checks, passed:passed, run:checks.length};
+}
+
+var BASE = {
+  vendor:"Sharma Traders Pvt Ltd", invoice_no:"INV-2001", po_ref:"PO-501",
+  invoice_date:"2026-12-20", qty_invoiced:100, unit_price_invoice:250,
+  subtotal:25000, gst_rate_pct:18, gst_amount:4500, grand_total:29500,
+  currency:"INR", signature_present:"yes",
+  po_vendor:"Sharma Traders", po_no:"PO-501", po_date:"2026-12-10",
+  qty_ordered:100, unit_price_po:250, po_total:29500,
+  grn_po_ref:"PO-501", grn_date:"2026-12-18", qty_received:100,
+  goods_damaged:"no", handwritten_note:"", annotation_qty_received:""
+};
+function preset(overrides){
+  var out = {}, k;
+  for (k in BASE) out[k] = BASE[k];
+  for (k in overrides) out[k] = overrides[k];
+  return out;
+}
+var PRESETS = [
+  {id:"clean", label:"Clean packet", expected:"PAY",
+   note:"Invoice, PO and goods receipt all agree: 100 units at INR 250, GST 18 percent, total INR 29,500.",
+   fields:preset({})},
+  {id:"price", label:"Price increase", expected:"HOLD",
+   note:"Unit price quietly raised to INR 275 against PO price INR 250 (live Playground case T08).",
+   fields:preset({unit_price_invoice:275, subtotal:27500, gst_amount:4950, grand_total:32450})},
+  {id:"short", label:"Short delivery", expected:"HOLD",
+   note:"Only 80 units arrived but the invoice charges for 100 (live Playground case T06).",
+   fields:preset({qty_received:80})},
+  {id:"damaged", label:"Damaged goods", expected:"HOLD",
+   note:"Goods reported damaged at receipt (live Playground case T20). Payment holds while the claim is open.",
+   fields:preset({goods_damaged:"yes"})},
+  {id:"signature", label:"Missing signature", expected:"REVIEW",
+   note:"Everything adds up but the invoice signature is missing, so a person looks before money moves.",
+   fields:preset({signature_present:"no"})},
+  {id:"handwriting", label:"Handwritten note", expected:"HOLD",
+   note:"A handwritten note says qty checked 80 only, contradicting the printed goods receipt of 100 (harder case H04, caught by Patram Parse).",
+   fields:preset({handwritten_note:"qty checked 80 only", annotation_qty_received:80})}
+];
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {validatePacket:validatePacket, PRESETS:PRESETS, BASE:BASE};
+}
+
+if (typeof document !== "undefined"){
+  var form = document.getElementById("packetForm");
+  var presetBar = document.getElementById("presets");
+  var presetNote = document.getElementById("presetNote");
+  function readForm(){
+    var f = {}, els = form.elements, i;
+    for (i = 0; i < els.length; i++){
+      if (els[i].name) f[els[i].name] = els[i].value;
+    }
+    return f;
+  }
+  function fillForm(fields){
+    var els = form.elements, i;
+    for (i = 0; i < els.length; i++){
+      if (els[i].name && fields[els[i].name] !== undefined)
+        els[i].value = fields[els[i].name];
+    }
+  }
+  function render(){
+    var v = validatePacket(readForm());
+    var box = document.getElementById("verdictBox");
+    box.className = "verdict " + v.decision.toLowerCase();
+    document.getElementById("decision").textContent = v.decision;
+    document.getElementById("decisionText").textContent =
+      v.decision === "PAY" ? "Every check passed. This packet is safe to pay." :
+      v.decision === "HOLD" ? "Do not pay. Money would move on wrong paper:" :
+      "A person must look at this packet before any payment:";
+    document.getElementById("reasons").innerHTML = v.reasons.map(function(r){
+      var text = REASON_TEXT[r] ||
+        (r.indexOf("missing_or_illegible:") === 0
+          ? "Missing or illegible field, reader abstained instead of guessing: " + r.split(":")[1].replace(/,/g, ", ")
+          : r.replace(/_/g, " "));
+      return "<li>" + text + " <code>" + r + "</code></li>";
+    }).join("");
+    document.getElementById("checkCount").textContent =
+      v.passed + " of " + v.run + " checks passed.";
+    document.getElementById("checks").innerHTML = v.checks.map(function(c){
+      var cls = c.ok ? "ok" : (c.kind === "warn" ? "warn" : "bad");
+      var mark = c.ok ? "&#10003;" : (c.kind === "warn" ? "?" : "&#10007;");
+      return "<li class=\"" + cls + "\"><span class=\"mark\">" + mark + "</span><span>" + c.label + "</span></li>";
+    }).join("");
+  }
+  PRESETS.forEach(function(p, idx){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.textContent = p.label + " (" + p.expected + ")";
+    b.addEventListener("click", function(){
+      var all = presetBar.querySelectorAll("button"), i;
+      for (i = 0; i < all.length; i++) all[i].classList.remove("active");
+      b.classList.add("active");
+      presetNote.textContent = p.note;
+      fillForm(p.fields);
+      render();
+    });
+    presetBar.appendChild(b);
+    if (idx === 0) b.classList.add("active");
+  });
+  presetNote.textContent = PRESETS[0].note;
+  fillForm(PRESETS[0].fields);
+  form.addEventListener("input", render);
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  render();
+}
+</script>
+</body>
+</html>

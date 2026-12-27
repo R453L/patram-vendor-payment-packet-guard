@@ -1,0 +1,558 @@
+{
+  "summary": {
+    "cases": 24,
+    "decision_accuracy": "24/24",
+    "reason_accuracy": "24/24",
+    "dangerous_pay_errors": [],
+    "confusion_matrix_expected_rows": {
+      "PAY": {
+        "PAY": 5
+      },
+      "REVIEW": {
+        "REVIEW": 6
+      },
+      "HOLD": {
+        "HOLD": 13
+      }
+    },
+    "per_class": {
+      "PAY": {
+        "precision": "5/5",
+        "recall": "5/5"
+      },
+      "REVIEW": {
+        "precision": "6/6",
+        "recall": "6/6"
+      },
+      "HOLD": {
+        "precision": "13/13",
+        "recall": "13/13"
+      }
+    },
+    "naive_baseline_accuracy": "5/24",
+    "naive_dangerous_pay_errors": [
+      "T06",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23"
+    ],
+    "reader": "LocalTextReader baseline on synthetic text, not Patram 1.5"
+  },
+  "rows": [
+    {
+      "id": "T01",
+      "note": "clean packet, everything matches",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "16/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T02",
+      "note": "partial delivery, invoice only for received qty",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "16/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T03",
+      "note": "vendor legal suffix differs, same vendor",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "16/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T04",
+      "note": "zero rated goods, GST 0",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "16/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T05",
+      "note": "rounding within one rupee tolerance",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "16/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T06",
+      "note": "invoice for more than received",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "invoiced_more_than_received"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T07",
+      "note": "invoice for more than ordered",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "invoiced_more_than_ordered",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "14/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T08",
+      "note": "unit price raised above PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "unit_price_above_po",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "14/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T09",
+      "note": "subtotal arithmetic wrong",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "subtotal_arithmetic_error",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "14/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T10",
+      "note": "GST amount wrong for stated rate",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "gst_amount_error",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "14/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T11",
+      "note": "grand total does not add up",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "grand_total_arithmetic_error",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "14/16",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T12",
+      "note": "invoice cites a different PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "po_ref_mismatch"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T13",
+      "note": "goods receipt cites a different PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "grn_po_mismatch"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T14",
+      "note": "invoice dated before the PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "invoice_before_po"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T15",
+      "note": "nothing received yet",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "invoiced_more_than_received",
+        "nothing_received"
+      ],
+      "reason_ok": true,
+      "checks": "15/17",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T16",
+      "note": "foreign currency invoice against INR PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "currency_not_inr"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T17",
+      "note": "duplicate of T01 submitted again in same batch",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "duplicate_invoice"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T18",
+      "note": "grand total illegible, reader must abstain",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "missing_or_illegible:grand_total"
+      ],
+      "reason_ok": true,
+      "checks": "13/14",
+      "naive_baseline": "REVIEW"
+    },
+    {
+      "id": "T19",
+      "note": "signature missing on invoice",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "signature_missing"
+      ],
+      "reason_ok": true,
+      "checks": "16/17",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T20",
+      "note": "goods reported damaged at receipt",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "goods_reported_damaged"
+      ],
+      "reason_ok": true,
+      "checks": "16/17",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T21",
+      "note": "vendor name on PO is a different firm",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "vendor_name_differs_from_po"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T22",
+      "note": "unusual GST rate needs a person",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "unusual_gst_rate"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T23",
+      "note": "goods receipt dated before PO",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "grn_before_po"
+      ],
+      "reason_ok": true,
+      "checks": "15/16",
+      "naive_baseline": "PAY"
+    },
+    {
+      "id": "T24",
+      "note": "two faults at once, price up and short delivery",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "invoiced_more_than_received",
+        "unit_price_above_po",
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "13/16",
+      "naive_baseline": "REVIEW"
+    }
+  ],
+  "adversarial_summary": {
+    "cases": 18,
+    "decision_accuracy": "18/18",
+    "reason_accuracy": "18/18",
+    "dangerous_pay_errors": []
+  },
+  "adversarial_rows": [
+    {
+      "id": "A01",
+      "note": "GST rate jump 18 to 28, clean arithmetic, total above PO",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "grand_total_exceeds_po_total"
+      ],
+      "reason_ok": true,
+      "checks": "16/17"
+    },
+    {
+      "id": "A02",
+      "note": "zero quantity and zero total",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "nonpositive_qty_invoiced",
+        "nonpositive_subtotal",
+        "nonpositive_grand_total"
+      ],
+      "reason_ok": true,
+      "checks": "17/20"
+    },
+    {
+      "id": "A03",
+      "note": "negative unit price",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "unit_price_differs_from_po",
+        "nonpositive_unit_price_invoice",
+        "nonpositive_subtotal",
+        "nonpositive_grand_total"
+      ],
+      "reason_ok": true,
+      "checks": "16/20"
+    },
+    {
+      "id": "A04",
+      "note": "currency written Rs.",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "17/17"
+    },
+    {
+      "id": "A05",
+      "note": "Indian DD/MM/YYYY dates",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "17/17"
+    },
+    {
+      "id": "A06",
+      "note": "unparseable invoice date must abstain",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "unparseable_date:invoice_date"
+      ],
+      "reason_ok": true,
+      "checks": "16/17"
+    },
+    {
+      "id": "A07",
+      "note": "numbers returned as comma strings",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "17/17"
+    },
+    {
+      "id": "A08",
+      "note": "signature unknown, reader returned null",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "signature_unknown"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A09",
+      "note": "low confidence on grand total",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "low_confidence:grand_total"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A10",
+      "note": "reader abstained on qty received",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "reader_abstained:qty_received"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A11",
+      "note": "duplicate invoice, spacing and case variant",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "duplicate_invoice"
+      ],
+      "reason_ok": true,
+      "checks": "16/17"
+    },
+    {
+      "id": "A12",
+      "note": "same vendor amount date, new invoice number",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "possible_duplicate_amount"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A13",
+      "note": "invoiced item is not the ordered item",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "item_differs_from_po"
+      ],
+      "reason_ok": true,
+      "checks": "16/17"
+    },
+    {
+      "id": "A14",
+      "note": "malformed GSTIN",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "gstin_format_invalid"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A15",
+      "note": "valid GSTIN, discount and round off",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "17/17"
+    },
+    {
+      "id": "A16",
+      "note": "CGST SGST split does not equal GST charged",
+      "expected": "HOLD",
+      "got": "HOLD",
+      "reasons": [
+        "gst_split_error"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    },
+    {
+      "id": "A17",
+      "note": "PO reference case and spacing variant",
+      "expected": "PAY",
+      "got": "PAY",
+      "reasons": [
+        "all_checks_passed"
+      ],
+      "reason_ok": true,
+      "checks": "17/17"
+    },
+    {
+      "id": "A18",
+      "note": "goods condition unknown",
+      "expected": "REVIEW",
+      "got": "REVIEW",
+      "reasons": [
+        "goods_condition_unknown"
+      ],
+      "reason_ok": true,
+      "checks": "17/18"
+    }
+  ]
+}

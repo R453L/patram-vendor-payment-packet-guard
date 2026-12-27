@@ -1,0 +1,270 @@
+{
+  "additionalProperties": false,
+  "description": "Exact JSON Patram 1.5 must return in the Playground for one payment packet. Null means blank, missing or illegible. Never guess a value. Report confidence and abstained_fields when available.",
+  "properties": {
+    "abstained_fields": {
+      "description": "Fields the reader abstained on instead of guessing",
+      "items": {
+        "type": "string"
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "cgst_amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "confidence": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "description": "Per-field confidence 0 to 1 if the reader reports it",
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "discount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "goods_damaged": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "grand_total": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "grn_date": {
+      "format": "date",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grn_po_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gst_amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "gst_rate_pct": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "gstin": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "igst_amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "invoice_date": {
+      "format": "date",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "invoice_no": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "item": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "po_date": {
+      "format": "date",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "po_item": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "po_no": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "po_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "po_total": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "po_vendor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "qty_invoiced": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "qty_ordered": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "qty_received": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "round_off": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "sgst_amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "signature_present": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit_price_invoice": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit_price_po": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "vendor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "handwritten_note": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Any handwritten annotation on page, verbatim, else null"
+    },
+    "annotation_qty_received": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quantity stated in handwritten annotation, else null"
+    },
+    "annotation_text": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Export alias of handwritten_note: exact handwritten annotation, else null"
+    },
+    "annotation_contradicts": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Export field: yes if annotation contradicts a printed value, else no or null"
+    }
+  },
+  "required": [
+    "cgst_amount",
+    "currency",
+    "discount",
+    "goods_damaged",
+    "grand_total",
+    "grn_date",
+    "grn_po_ref",
+    "gst_amount",
+    "gst_rate_pct",
+    "gstin",
+    "igst_amount",
+    "invoice_date",
+    "invoice_no",
+    "item",
+    "po_date",
+    "po_item",
+    "po_no",
+    "po_ref",
+    "po_total",
+    "po_vendor",
+    "qty_invoiced",
+    "qty_ordered",
+    "qty_received",
+    "round_off",
+    "sgst_amount",
+    "signature_present",
+    "subtotal",
+    "unit_price_invoice",
+    "unit_price_po",
+    "vendor"
+  ],
+  "type": "object"
+}
