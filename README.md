@@ -25,7 +25,7 @@ Playground on 2026-12-25. The playground page does not call Patram; it
 runs the same deterministic validator live in your browser on the
 extracted fields.
 
-Demo video: https://youtu.be/Ex6k3NBli_s
+Demo video: https://youtu.be/y-mFN-xcpQY
 
 ## How it works
 
