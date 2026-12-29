@@ -176,37 +176,105 @@ font-weight:800;border:2px solid}
 border:2px solid rgba(247,243,232,.55);border-radius:999px;padding:3px 14px;
 font-weight:800;text-decoration:none;margin-bottom:10px}
 .backlink:active{transform:scale(.96)}
-.stage .actor{position:relative;height:118px;margin:2px auto 0;max-width:430px}
-.stage .obj{position:absolute;left:50%;top:8px;margin-left:-38px;width:76px;height:76px;
-font-size:66px;line-height:76px;text-align:center;cursor:pointer;user-select:none;
+.stage{overflow:hidden}
+.stage .actor{position:relative;height:132px;margin:2px auto 0;max-width:430px}
+.stage .obj{position:absolute;left:50%;top:14px;margin-left:-32px;width:64px;height:64px;
+font-size:54px;line-height:64px;text-align:center;cursor:pointer;user-select:none;
 -webkit-tap-highlight-color:transparent;will-change:transform}
 .stage-bad .obj{animation:tauntRun 1.15s ease-in-out infinite}
 .stage-mid .obj{animation:objBounce 1.2s ease-in-out infinite}
 .stage-good .obj{animation:cheerJump .8s ease-in-out infinite}
 .stage-perfect .obj{animation:cheerSpin 1.5s ease-in-out infinite}
 .stage .obj.kick{animation:kickJump .55s cubic-bezier(.2,1.6,.4,1)}
-.stage .bubble{position:absolute;right:0;top:0;max-width:62%;background:#FFFDF4;color:#2E2A1E;
+.stage .bubble{position:absolute;right:0;top:0;max-width:54%;background:#FFFDF4;color:#2E2A1E;
 border:3px solid currentColor;border-radius:16px;padding:7px 12px;font-weight:800;
 font-size:15.5px;line-height:1.35;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.16);
 animation:bubblePop .3s cubic-bezier(.2,1.5,.4,1)}
 .stage .bubble::after{content:"";position:absolute;left:-13px;bottom:14px;width:16px;height:16px;
 background:#FFFDF4;border-left:3px solid currentColor;border-bottom:3px solid currentColor;
 transform:rotate(45deg)}
-@keyframes tauntRun{0%,100%{transform:translateX(-118px) rotate(-14deg) translateY(0)}
-22%{transform:translateX(-40px) rotate(10deg) translateY(-16px)}
-45%{transform:translateX(34px) rotate(-9deg) translateY(2px)}
-68%{transform:translateX(104px) rotate(15deg) translateY(-18px)}
-86%{transform:translateX(10px) rotate(-12deg) translateY(-6px)}}
-@keyframes cheerJump{0%,100%{transform:translateX(-46px) translateY(0) scale(1)}
-50%{transform:translateX(46px) translateY(-22px) scale(1.1) rotate(8deg)}}
-@keyframes cheerSpin{0%,100%{transform:translateX(-52px) rotate(-12deg) translateY(0)}
-50%{transform:translateX(52px) rotate(12deg) translateY(-20px) scale(1.14)}}
+@keyframes tauntRun{0%,100%{transform:translateX(-72px) rotate(-14deg) translateY(0)}
+22%{transform:translateX(-28px) rotate(10deg) translateY(-14px)}
+45%{transform:translateX(22px) rotate(-9deg) translateY(2px)}
+68%{transform:translateX(66px) rotate(15deg) translateY(-16px)}
+86%{transform:translateX(6px) rotate(-12deg) translateY(-6px)}}
+@keyframes cheerJump{0%,100%{transform:translateX(-36px) translateY(0) scale(1)}
+50%{transform:translateX(36px) translateY(-20px) scale(1.08) rotate(8deg)}}
+@keyframes cheerSpin{0%,100%{transform:translateX(-40px) rotate(-12deg) translateY(0)}
+50%{transform:translateX(40px) rotate(12deg) translateY(-18px) scale(1.1)}}
 @keyframes kickJump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-42px) rotate(24deg) scale(1.18)}
 100%{transform:translateY(0) scale(1)}}
 @keyframes bubblePop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
 @media (max-width:520px){.stage .bubble{max-width:56%;font-size:14px}
-@keyframes tauntRun{0%,100%{transform:translateX(-86px) rotate(-14deg)}
-50%{transform:translateX(70px) rotate(14deg) translateY(-16px)}}}
+@keyframes tauntRun{0%,100%{transform:translateX(-48px) rotate(-14deg)}
+50%{transform:translateX(44px) rotate(14deg) translateY(-14px)}}}
+.stage .actor{height:118px}
+.stage .obj{font-size:46px;width:56px;height:56px;margin-left:-28px;line-height:56px}}
+
+/* full screen result animation, stage wise. Reduced motion: never shown. */
+.fxRain{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.fxRain span{position:absolute;top:-70px;will-change:transform,opacity;
+animation-name:fxFall;animation-timing-function:linear;animation-fill-mode:forwards}
+.fxRain .fxConfetti{width:11px;height:17px;border-radius:3px}
+.fxRain.fx-bad span,.fxRain.fx-bad2 span{animation-name:fxTaunt}
+.fxRain.fx-mid span{animation-name:fxDrift}
+.fxRain.fx-perfect span{animation-name:fxCrown}
+@keyframes fxFall{0%{transform:translateY(0) rotate(0);opacity:1}
+85%{opacity:1}100%{transform:translateY(112vh) rotate(640deg);opacity:.15}}
+@keyframes fxTaunt{0%{transform:translateY(0) translateX(0) rotate(-18deg);opacity:1}
+25%{transform:translateY(28vh) translateX(-46px) rotate(16deg)}
+50%{transform:translateY(56vh) translateX(42px) rotate(-14deg)}
+75%{transform:translateY(84vh) translateX(-30px) rotate(12deg);opacity:1}
+100%{transform:translateY(114vh) translateX(20px) rotate(-8deg);opacity:.1}}
+@keyframes fxDrift{0%{transform:translateY(0) translateX(0) rotate(0);opacity:.9}
+50%{transform:translateY(52vh) translateX(34px) rotate(120deg)}
+100%{transform:translateY(112vh) translateX(-18px) rotate(240deg);opacity:.1}}
+@keyframes fxCrown{0%{transform:translateY(0) scale(.7) rotate(-10deg);opacity:1}
+35%{transform:translateY(38vh) scale(1.15) rotate(10deg)}
+70%{transform:translateY(76vh) scale(1) rotate(-8deg);opacity:1}
+100%{transform:translateY(114vh) scale(1.2) rotate(8deg);opacity:.1}}
+@media (prefers-reduced-motion:reduce){.fxRain{display:none!important}}
+
+
+/* hero object: itself runs, jumps and spins across the full screen */
+.fxRain .fxHero{position:absolute;left:0;top:36vh;font-size:112px;line-height:1;
+z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));will-change:transform;
+animation-timing-function:ease-in-out;animation-fill-mode:forwards;animation-duration:6.2s}
+.fxRain .fxHero.fx-bad,.fxRain .fxHero.fx-bad2{animation-name:heroTaunt}
+.fxRain .fxHero.fx-mid{animation-name:heroDrift}
+.fxRain .fxHero.fx-good,.fxRain .fxHero.fx-great{animation-name:heroCheer}
+.fxRain .fxHero.fx-perfect{animation-name:heroCrown}
+@keyframes heroTaunt{
+0%{transform:translate(-8vw,9.9vh) rotate(-24deg) scale(1)}
+18%{transform:translate(14vw,-8.8vh) rotate(28deg) scale(1.18)}
+36%{transform:translate(38vw,12.1vh) rotate(-32deg) scale(.94)}
+54%{transform:translate(58vw,-11.0vh) rotate(36deg) scale(1.22)}
+72%{transform:translate(76vw,8.8vh) rotate(-26deg) scale(1)}
+88%{transform:translate(92vw,-6.6vh) rotate(24deg) scale(1.12)}
+100%{transform:translate(112vw,4.4vh) rotate(0) scale(1)}}
+@keyframes heroDrift{
+0%{transform:translate(-8vw,5.5vh) rotate(-8deg)}
+30%{transform:translate(28vw,-6.6vh) rotate(10deg)}
+55%{transform:translate(55vw,4.4vh) rotate(-10deg)}
+80%{transform:translate(82vw,-5.5vh) rotate(8deg)}
+100%{transform:translate(112vw,2.2vh) rotate(0)}}
+@keyframes heroCheer{
+0%{transform:translate(-8vw,12.1vh) rotate(-14deg) scale(1)}
+22%{transform:translate(18vw,-12.1vh) rotate(18deg) scale(1.16)}
+44%{transform:translate(44vw,7.7vh) rotate(-18deg) scale(1.05)}
+66%{transform:translate(68vw,-13.2vh) rotate(22deg) scale(1.2)}
+84%{transform:translate(90vw,4.4vh) rotate(-12deg) scale(1.08)}
+100%{transform:translate(112vw,-4.4vh) rotate(0) scale(1)}}
+@keyframes heroCrown{
+0%{transform:translate(-8vw,8.8vh) rotate(-20deg) scale(1)}
+20%{transform:translate(16vw,-13.2vh) rotate(24deg) scale(1.24)}
+40%{transform:translate(42vw,9.9vh) rotate(-28deg) scale(1.08)}
+60%{transform:translate(64vw,-14.3vh) rotate(30deg) scale(1.28)}
+80%{transform:translate(88vw,6.6vh) rotate(-18deg) scale(1.12)}
+100%{transform:translate(112vw,-3.3vh) rotate(0) scale(1)}}
+@media (max-width:520px){.fxRain .fxHero{font-size:84px}}
+@media (prefers-reduced-motion:reduce){.fxRain .fxHero{display:none!important}}
+
 /* main page */
 .searchRow{margin:0 0 16px}
 .searchRow input{width:100%;min-height:54px;border-radius:14px;border:2px solid var(--optbd);
