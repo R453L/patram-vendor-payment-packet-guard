@@ -137,19 +137,22 @@ function resultStage(score,total){
     obj=pool[Math.floor(Math.random()*pool.length)]||s.objs[0];
   }
   try{localStorage.setItem('quizLastObj',obj);}catch(e){}
-  return {index:i,pct:pct,key:s.key,fx:s.fx,obj:obj,title:title,body:variants[vi][1],lines:s.lines,variant:vi};
+  /* Bubble must speak about THIS title, never a fixed stage line naming
+     a different animal. Fragment = title after the first exclamation. */
+  var frag=title.split('!').slice(1).join('!').trim()||title;
+  var neutral=['rule note পড়, তারপর আবার আয়!','ভুলগুলো দেখে আরেক রাউন্ড দাও!',
+               'ভুলগুলো শুধরে আরেক রাউন্ড!','স্যার, আরেকটু হলেই পূর্ণ নম্বর!',
+               'স্যার, মুকুট প্রায় মাথায়!','পূর্ণ নম্বর, স্যার!'][i];
+  var lines=[frag,frag,neutral];
+  return {index:i,pct:pct,key:s.key,fx:s.fx,obj:obj,title:title,body:variants[vi][1],lines:lines,variant:vi};
 }
 function startFx(stg){
   stopFx();
   if(!stg||!stg.fx)return;
   try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;}catch(e){}
-  var sets={
-    'fx-bad':['\u{1FAA3}','\u{1F9F9}','\u{1F99F}','\u{1F40C}','\u{1FAB0}','\u{1F9E6}'],
-    'fx-bad2':['\u{1F921}','\u{1F438}','\u{1FAB1}','\u{1F9FD}','\u{1F989}','\u{1F9C5}'],
-    'fx-mid':['\u{1F331}','\u{1F343}','\u{2B50}','\u{1F422}'],
-    'fx-good':null,'fx-great':['\u{1F451}','\u{1F48E}','\u{2B50}','\u{1F3C5}'],
-    'fx-perfect':['\u{1F451}','\u{1F386}','\u{2728}','\u{1F3C6}','\u{1F48E}']};
-  var glyphs=sets[stg.fx];
+  /* Rain glyphs match the hero object of THIS title, mixed with neutral
+     sparkles only. No unrelated bucket, broom or crown rain. */
+  var glyphs=[stg.obj,'\u{2728}',stg.obj,'\u{2B50}'];
   var wrap=document.createElement('div');
   wrap.id='fxRain';wrap.className='fxRain '+stg.fx;wrap.setAttribute('aria-hidden','true');
   var colors=['#E9B44C','#34B45A','#2EA0B4','#E65AAA','#9664E6','#F2F0E4'];

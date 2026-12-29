@@ -172,6 +172,7 @@ font-weight:800;border:2px solid}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* Boss feedback 2026-12-29: living object, variety, speech bubble */
+.exp{white-space:pre-line}
 .backlink{display:inline-block;color:#F7F3E8;background:rgba(255,255,255,.16);
 border:2px solid rgba(247,243,232,.55);border-radius:999px;padding:3px 14px;
 font-weight:800;text-decoration:none;margin-bottom:10px}
@@ -237,7 +238,7 @@ animation-name:fxFall;animation-timing-function:linear;animation-fill-mode:forwa
 
 
 /* hero object: itself runs, jumps and spins across the full screen */
-.fxRain .fxHero{position:absolute;left:0;top:76vh;font-size:82px;opacity:.95;line-height:1;
+.fxRain .fxHero{position:fixed;left:0;top:auto;bottom:0;font-size:46px;opacity:.95;line-height:1;
 z-index:2;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));will-change:transform;
 animation-timing-function:ease-in-out;animation-fill-mode:forwards;animation-duration:6.2s}
 .fxRain .fxHero.fx-bad,.fxRain .fxHero.fx-bad2{animation-name:heroTaunt}
@@ -245,34 +246,34 @@ animation-timing-function:ease-in-out;animation-fill-mode:forwards;animation-dur
 .fxRain .fxHero.fx-good,.fxRain .fxHero.fx-great{animation-name:heroCheer}
 .fxRain .fxHero.fx-perfect{animation-name:heroCrown}
 @keyframes heroTaunt{
-0%{transform:translate(-8vw,3.2vh) rotate(-24deg) scale(1)}
-18%{transform:translate(14vw,-2.8vh) rotate(28deg) scale(1.18)}
-36%{transform:translate(38vw,3.9vh) rotate(-32deg) scale(.94)}
-54%{transform:translate(58vw,-3.5vh) rotate(36deg) scale(1.22)}
-72%{transform:translate(76vw,2.8vh) rotate(-26deg) scale(1)}
-88%{transform:translate(92vw,-2.1vh) rotate(24deg) scale(1.12)}
-100%{transform:translate(112vw,1.4vh) rotate(0) scale(1)}}
+0%{transform:translate(-8vw,19px) rotate(-24deg) scale(1)}
+18%{transform:translate(14vw,-17px) rotate(28deg) scale(1.18)}
+36%{transform:translate(38vw,23px) rotate(-32deg) scale(.94)}
+54%{transform:translate(58vw,-21px) rotate(36deg) scale(1.22)}
+72%{transform:translate(76vw,17px) rotate(-26deg) scale(1)}
+88%{transform:translate(92vw,-13px) rotate(24deg) scale(1.12)}
+100%{transform:translate(112vw,8px) rotate(0) scale(1)}}
 @keyframes heroDrift{
-0%{transform:translate(-8vw,1.8vh) rotate(-8deg)}
-30%{transform:translate(28vw,-2.1vh) rotate(10deg)}
-55%{transform:translate(55vw,1.4vh) rotate(-10deg)}
-80%{transform:translate(82vw,-1.8vh) rotate(8deg)}
-100%{transform:translate(112vw,0.7vh) rotate(0)}}
+0%{transform:translate(-8vw,11px) rotate(-8deg)}
+30%{transform:translate(28vw,-13px) rotate(10deg)}
+55%{transform:translate(55vw,8px) rotate(-10deg)}
+80%{transform:translate(82vw,-11px) rotate(8deg)}
+100%{transform:translate(112vw,4px) rotate(0)}}
 @keyframes heroCheer{
-0%{transform:translate(-8vw,3.9vh) rotate(-14deg) scale(1)}
-22%{transform:translate(18vw,-3.9vh) rotate(18deg) scale(1.16)}
-44%{transform:translate(44vw,2.5vh) rotate(-18deg) scale(1.05)}
-66%{transform:translate(68vw,-4.2vh) rotate(22deg) scale(1.2)}
-84%{transform:translate(90vw,1.4vh) rotate(-12deg) scale(1.08)}
-100%{transform:translate(112vw,-1.4vh) rotate(0) scale(1)}}
+0%{transform:translate(-8vw,23px) rotate(-14deg) scale(1)}
+22%{transform:translate(18vw,-23px) rotate(18deg) scale(1.16)}
+44%{transform:translate(44vw,15px) rotate(-18deg) scale(1.05)}
+66%{transform:translate(68vw,-25px) rotate(22deg) scale(1.2)}
+84%{transform:translate(90vw,8px) rotate(-12deg) scale(1.08)}
+100%{transform:translate(112vw,-8px) rotate(0) scale(1)}}
 @keyframes heroCrown{
-0%{transform:translate(-8vw,2.8vh) rotate(-20deg) scale(1)}
-20%{transform:translate(16vw,-4.2vh) rotate(24deg) scale(1.24)}
-40%{transform:translate(42vw,3.2vh) rotate(-28deg) scale(1.08)}
-60%{transform:translate(64vw,-4.6vh) rotate(30deg) scale(1.28)}
-80%{transform:translate(88vw,2.1vh) rotate(-18deg) scale(1.12)}
-100%{transform:translate(112vw,-1.1vh) rotate(0) scale(1)}}
-@media (max-width:520px){.fxRain .fxHero{font-size:64px;top:78vh}}
+0%{transform:translate(-8vw,17px) rotate(-20deg) scale(1)}
+20%{transform:translate(16vw,-25px) rotate(24deg) scale(1.24)}
+40%{transform:translate(42vw,19px) rotate(-28deg) scale(1.08)}
+60%{transform:translate(64vw,-28px) rotate(30deg) scale(1.28)}
+80%{transform:translate(88vw,13px) rotate(-18deg) scale(1.12)}
+100%{transform:translate(112vw,-7px) rotate(0) scale(1)}}
+@media (max-width:520px){.fxRain .fxHero{font-size:44px;bottom:2px}}
 @media (prefers-reduced-motion:reduce){.fxRain .fxHero{display:none!important}}
 
 /* main page */
