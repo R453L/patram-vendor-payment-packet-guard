@@ -185,6 +185,43 @@ font-weight:800;border:2px solid}
 50%{transform:rotate(-9deg) translateY(2px)}75%{transform:rotate(13deg) translateY(-5px)}}
 @keyframes objBounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-13px) scale(1.07)}}
 @keyframes objSpin{0%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.16)}100%{transform:rotate(-10deg) scale(1)}}
+
+/* Boss feedback 2026-12-29: living object, variety, speech bubble */
+.backlink{display:inline-block;color:#F7F3E8;background:rgba(255,255,255,.16);
+border:2px solid rgba(247,243,232,.55);border-radius:999px;padding:3px 14px;
+font-weight:800;text-decoration:none;margin-bottom:10px}
+.backlink:active{transform:scale(.96)}
+.stage .actor{position:relative;height:118px;margin:2px auto 0;max-width:430px}
+.stage .obj{position:absolute;left:50%;top:8px;margin-left:-38px;width:76px;height:76px;
+font-size:66px;line-height:76px;text-align:center;cursor:pointer;user-select:none;
+-webkit-tap-highlight-color:transparent;will-change:transform}
+.stage-bad .obj{animation:tauntRun 1.15s ease-in-out infinite}
+.stage-mid .obj{animation:objBounce 1.2s ease-in-out infinite}
+.stage-good .obj{animation:cheerJump .8s ease-in-out infinite}
+.stage-perfect .obj{animation:cheerSpin 1.5s ease-in-out infinite}
+.stage .obj.kick{animation:kickJump .55s cubic-bezier(.2,1.6,.4,1)}
+.stage .bubble{position:absolute;right:0;top:0;max-width:62%;background:#FFFDF4;color:#2E2A1E;
+border:3px solid currentColor;border-radius:16px;padding:7px 12px;font-weight:800;
+font-size:15.5px;line-height:1.35;text-align:left;box-shadow:0 6px 16px rgba(0,0,0,.16);
+animation:bubblePop .3s cubic-bezier(.2,1.5,.4,1)}
+.stage .bubble::after{content:"";position:absolute;left:-13px;bottom:14px;width:16px;height:16px;
+background:#FFFDF4;border-left:3px solid currentColor;border-bottom:3px solid currentColor;
+transform:rotate(45deg)}
+@keyframes tauntRun{0%,100%{transform:translateX(-118px) rotate(-14deg) translateY(0)}
+22%{transform:translateX(-40px) rotate(10deg) translateY(-16px)}
+45%{transform:translateX(34px) rotate(-9deg) translateY(2px)}
+68%{transform:translateX(104px) rotate(15deg) translateY(-18px)}
+86%{transform:translateX(10px) rotate(-12deg) translateY(-6px)}}
+@keyframes cheerJump{0%,100%{transform:translateX(-46px) translateY(0) scale(1)}
+50%{transform:translateX(46px) translateY(-22px) scale(1.1) rotate(8deg)}}
+@keyframes cheerSpin{0%,100%{transform:translateX(-52px) rotate(-12deg) translateY(0)}
+50%{transform:translateX(52px) rotate(12deg) translateY(-20px) scale(1.14)}}
+@keyframes kickJump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-42px) rotate(24deg) scale(1.18)}
+100%{transform:translateY(0) scale(1)}}
+@keyframes bubblePop{from{transform:scale(.7) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@media (max-width:520px){.stage .bubble{max-width:56%;font-size:14px}
+@keyframes tauntRun{0%,100%{transform:translateX(-86px) rotate(-14deg)}
+50%{transform:translateX(70px) rotate(14deg) translateY(-16px)}}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -307,29 +344,65 @@ function selectQuestions(db,rng,count){
       answer:order.indexOf(q.answer),exp:q.exp,source:q.source,pools:q.pools,via:q.via,group:groupKey(q),order:order};
   });
 }
-/* Result message stages by percent of total marks, made for Boss only:
+/* Result message stages by percent of total marks, Boss feedback 2026-12-29:
    under 50 percent is loud mockery with a taunting animated object so he
    wants to study harder, higher stages cheer him on. */
+var speechTimer=null;
 var RESULT_STAGES=[
- {key:'stage-bad',obj:'\u{1FA74}',title:'ছি ছি Boss, এটা কী নম্বর!',
-  body:'এই নম্বর দেখে সমাস নিজেই লজ্জায় মুখ লুকিয়েছে। বইটা কি শুধু বালিশ হিসেবে কাজে লাগে? এখনই নিচের rule note গুলো পড়ো, নইলে পরের বার এই চপ্পলটাই তাড়া করবে।'},
- {key:'stage-bad',obj:'\u{1F921}',title:'হায়রে Boss, অর্ধেকও হলো না!',
-  body:'পরীক্ষার হলে এই নম্বর নিয়ে ঢুকলে প্রশ্নপত্রই হেসে উঠবে। এই ঠাট্টা শুনতে না চাইলে ভুলগুলোর rule note আজই মুখস্থ করে ফেলো।'},
- {key:'stage-mid',obj:'\u{1F331}',title:'মোটামুটি Boss, গর্ব করার মতো না',
-  body:'ভিত তৈরি হয়েছে। ভুলগুলো শুধরে নিলে ৮৫ পার হওয়া শুধু সময়ের ব্যাপার। আরেক রাউন্ড দাও।'},
- {key:'stage-good',obj:'\u{1F525}',title:'বাহ Boss, আগুন ধরিয়ে দিয়েছো!',
-  body:'এই ধারাবাহিকতা থাকলে পরীক্ষার হলে সমাসের নম্বর কেউ কাড়তে পারবে না। শেষ ধাপটাই বাকি।'},
- {key:'stage-good',obj:'\u{1F451}',title:'প্রায় রাজকীয়, Boss!',
-  body:'একদম শীর্ষের দরজায় দাঁড়িয়ে। যে কয়টা ভুল গেল, সেগুলোর rule note দেখলেই পরের বার পূর্ণ নম্বর।'},
- {key:'stage-perfect',obj:'\u{1F3C6}',title:'পূর্ণ নম্বর, Boss! সমাস জয় সম্পন্ন!',
-  body:'একটাও ভুল নেই। এই মাথা নিয়েই পরীক্ষার হলে ঢোকো, সমাসের নম্বর তোমার পকেটে।'}
+ {key:'stage-bad',objs:['\u{1FA74}','\u{1F9F9}','\u{1FAA3}','\u{1F9E6}','\u{1FAB3}','\u{1F40C}'],
+  title:'ছি ছি টোকাই, এটা কী নম্বর!',
+  body:'এই নম্বর দেখে বইটা নিজেই লজ্জায় মুখ লুকিয়েছে। বই কি শুধু বালিশ হিসেবে কাজে লাগে? এখনই নিচের rule note গুলো পড়ো।',
+  lines:['টোকাই! এই নম্বর?','আমি তাড়া করব কিন্তু!','বইটা খুলেছিস কবে?','হাবিজাবি পড়া ছাড়!','আবার দে, দেখি পারিস কিনা!']},
+ {key:'stage-bad',objs:['\u{1F921}','\u{1FAB0}','\u{1F99F}','\u{1F438}','\u{1FAB1}','\u{1F9FD}'],
+  title:'হায়রে মোকাই, অর্ধেকও হলো না!',
+  body:'পরীক্ষার হলে এই নম্বর নিয়ে ঢুকলে প্রশ্নপত্রই হেসে উঠবে। এই ঠাট্টা শুনতে না চাইলে ভুলগুলোর rule note আজই মুখস্থ করে ফেলো।',
+  lines:['মোকাই! অর্ধেকও না?','প্রশ্নপত্র হাসছে!','হাবিজাবি অবস্থা!','আমাকে ধরতে পারবি?','rule note পড়, তারপর আয়!']},
+ {key:'stage-mid',objs:['\u{1F331}','\u{1F422}','\u{1F6B2}','\u{1FAB4}','\u{1F4DA}','\u{1F41B}'],
+  title:'মোটামুটি, গর্ব করার মতো না',
+  body:'ভিত তৈরি হয়েছে। ভুলগুলো শুধরে নিলে ৮৫ পার হওয়া শুধু সময়ের ব্যাপার। আরেক রাউন্ড দাও।',
+  lines:['আরেকটু হলেই হবে!','ভুলগুলো দেখে নাও','৮৫ পার হতে হবে','আরেক রাউন্ড দাও']},
+ {key:'stage-good',objs:['\u{1F525}','\u{1F680}','\u{1F981}','\u{1F3C5}','\u{26A1}','\u{1F3AF}'],
+  title:'বাহ স্যার, আগুন ধরিয়ে দিয়েছো!',
+  body:'এই ধারাবাহিকতা থাকলে পরীক্ষার হলে সমাসের নম্বর কেউ কাড়তে পারবে না। শেষ ধাপটাই বাকি, স্যার।',
+  lines:['স্যার, আগুন!','এই তো চাই স্যার!','আরেকটু, স্যার!','নম্বর কেউ কাড়তে পারবে না!']},
+ {key:'stage-good',objs:['\u{1F451}','\u{1F48E}','\u{1F985}','\u{1F3C6}','\u{1F31F}','\u{1F3A9}'],
+  title:'প্রায় রাজকীয়, স্যার!',
+  body:'একদম শীর্ষের দরজায় দাঁড়িয়ে, স্যার। যে কয়টা ভুল গেল, সেগুলোর rule note দেখলেই পরের বার পূর্ণ নম্বর।',
+  lines:['স্যার, রাজকীয়!','শীর্ষের দরজায়, স্যার!','পূর্ণ নম্বর কাছেই!','সালাম, স্যার!']},
+ {key:'stage-perfect',objs:['\u{1F3C6}','\u{1F393}','\u{1F451}','\u{1F31F}','\u{1F48E}','\u{1F3C5}'],
+  title:'পূর্ণ নম্বর, স্যার! সমাস জয় সম্পন্ন!',
+  body:'একটাও ভুল নেই, স্যার। এই মাথা নিয়েই পরীক্ষার হলে ঢোকো, সমাসের নম্বর তোমার পকেটে।',
+  lines:['পূর্ণ নম্বর, স্যার!','একটাও ভুল নেই!','স্যার জিন্দাবাদ!','নম্বর পকেটে, স্যার!']}
 ];
 function resultStage(score,total){
   var pct=total>0?(score/total*100):0;
   var i=pct>=100?5:(pct>=85?4:(pct>=70?3:(pct>=50?2:(pct>25?1:0))));
   var s=RESULT_STAGES[i];
-  return {index:i,pct:pct,key:s.key,obj:s.obj,title:s.title,body:s.body};
+  var last=null;try{last=localStorage.getItem('quizLastObj');}catch(e){}
+  var pool=s.objs.filter(function(o){return o!==last;});
+  var obj=pool[Math.floor(Math.random()*pool.length)]||s.objs[0];
+  try{localStorage.setItem('quizLastObj',obj);}catch(e){}
+  return {index:i,pct:pct,key:s.key,obj:obj,title:s.title,body:s.body,lines:s.lines};
 }
+function startSpeech(lines){
+  stopSpeech();
+  var bubble=document.getElementById('stageBubble');
+  var obj=document.getElementById('stageObj');
+  if(!bubble||!obj||!lines||!lines.length)return;
+  var i=0;
+  function show(){
+    bubble.textContent=lines[i%lines.length];i++;
+    bubble.style.animation='none';void bubble.offsetWidth;bubble.style.animation='';
+  }
+  show();
+  speechTimer=setInterval(show,2400);
+  obj.addEventListener('click',function(){
+    obj.classList.remove('kick');void obj.offsetWidth;obj.classList.add('kick');
+    show();
+  });
+}
+function stopSpeech(){if(speechTimer!==null){clearInterval(speechTimer);speechTimer=null;}}
+
 function scoreAttempt(qs,answers){
   var correct=0,wrong=0,blank=0;
   qs.forEach(function(q,i){
@@ -678,15 +751,17 @@ function submitQuiz(auto){
   const stg=resultStage(r.score,r.total);
   const pctText=bn(Math.round(stg.pct*10)/10);
   res.innerHTML=(auto?'<div><b>সময় শেষ। উত্তর নিজে নিজে জমা হয়েছে।</b></div>':'')
-    +'<div class="stage '+stg.key+'"><span class="obj" aria-hidden="true">'+stg.obj+'</span>'
+    +'<div class="stage '+stg.key+'"><div class="actor">'
+    +'<span class="obj" id="stageObj" role="button" aria-label="object টাকে ছুঁয়ে দেখো">'+stg.obj+'</span>'
+    +'<span class="bubble" id="stageBubble"></span></div>'
     +'<h2>'+stg.title+'</h2><p>'+stg.body+'</p>'
     +'<span class="pct">প্রাপ্ত '+bn(r.score)+' / '+bn(r.total)+' · '+pctText+'%</span></div>'
     +'<div>তোমার নম্বর</div><div class="score">'+bn(r.score)+' / '+bn(r.total)+'</div>'+
-    '<div class="stats"><span class="g">সঠিক: '+bn(r.correct)+'</span><span class="r">ভুল: '+bn(r.wrong)+' (কাটা '+bn(r.wrong*0.5)+')</span><span class="n">বাদ: '+bn(r.blank)+'</span></div>'+
-    '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। প্রতি প্রশ্নের উপরে +'+bn(1)+' / \u2212'+bn('0.5')+' / '+bn(0)+' mark badge আর নিচে সহজ ভাষায় rule note দেখে নাও।</p>';
+    '<div class="stats"><span class="g">সঠিক: '+bn(r.correct)+'</span><span class="r">ভুল: '+bn(r.wrong)+' (কাটা '+bn(r.wrong*0.5)+')</span><span class="n">বাদ: '+bn(r.blank)+'</span></div>';
   document.getElementById('submit').style.display='none';
   document.getElementById('again').style.display='block';
   document.getElementById('filters').style.display='flex';
+  startSpeech(stg.lines);
   res.scrollIntoView({behavior:'smooth'});
   return true;
 }

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Number ও Gender কুইজ | পরীক্ষা দাও</title>
+<meta name="description" content="Number ও Gender কুইজ পরীক্ষা। নিজে ঠিক করো কত নম্বরের পরীক্ষা দেবে, সর্বোচ্চ ১৫০ প্রশ্ন। প্রতি প্রশ্নে ৩৬ সেকেন্ড সময়।">
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');
+if(q==='dark'||q==='light')t=q;
+else{var sv=JSON.parse(localStorage.getItem('quizTheme')||'null');
+if(sv&&sv.day===new Date().toDateString()&&(sv.mode==='dark'||sv.mode==='light'))t=sv.mode;}}catch(e){}
+if(!t){var h=new Date().getHours();t=(h>=18||h<6)?'dark':'light';}
+document.documentElement.dataset.theme=t;})();</script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<button type="button" id="themeBtn" aria-label="দিন রাত থিম বদলাও"></button>
+<a class="backlink" href="../">সব topic</a>
+<h1><span class="gold" id="topicTitle">Number ও Gender</span> কুইজ<span class="under"></span></h1>
+<p class="scale" id="scaleLine">প্রশ্ন লোড হচ্ছে</p>
+<div class="rules">
+<span id="ruleTotal">মোট প্রশ্ন</span><span>সঠিক হলে +১ নম্বর</span><span>ভুল হলে −০.৫ কাটা</span><span>না দাগালে ০</span><span id="ruleTime">প্রতি প্রশ্নে ৩৬ সেকেন্ড</span><span>সময় শেষে নিজে নিজে জমা</span>
+</div>
+</header>
+<section id="setup">
+<label for="countInput">কত নম্বরের পরীক্ষা দিতে চাও?</label>
+<div class="setupRow">
+<input id="countInput" type="text" inputmode="numeric" autocomplete="off" value="২০" aria-describedby="setupPreview setupNote">
+<button type="button" id="startBtn">পরীক্ষা শুরু করো</button>
+</div>
+<div class="presets">
+<button type="button" data-n="10">১০ নম্বর</button>
+<button type="button" data-n="20">২০ নম্বর</button>
+<button type="button" data-n="50">৫০ নম্বর</button>
+<button type="button" data-n="100">১০০ নম্বর</button>
+<button type="button" data-n="150">১৫০ নম্বর</button>
+</div>
+<p id="setupPreview"></p>
+<p id="setupNote"></p>
+<p id="setupError" role="alert"></p>
+</section>
+<div id="examArea" style="display:none">
+<div class="bar"><span id="answered">দাগানো হয়েছে: ০ / ০</span><span id="timer" role="timer" aria-label="বাকি সময়">বাকি সময়: ০:০০</span></div>
+<div class="prog"><i id="progfill"></i></div>
+<section id="result" aria-live="polite"></section>
+<div class="filters" id="filters">
+<button type="button" id="fAll" class="on">সব প্রশ্ন দেখো</button>
+<button type="button" id="fWrong">শুধু ভুল আর বাদ যাওয়া</button>
+</div>
+<main id="quiz"></main>
+</div>
+</div>
+<div class="foot" id="foot" style="display:none"><div class="in">
+<button type="button" class="big" id="again" style="display:none">নতুন পরীক্ষা দাও</button>
+<button type="button" class="big" id="submit">উত্তর জমা দাও</button>
+</div></div>
+<div class="modalWrap" id="modalWrap">
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
+<span class="mIcon" id="modalIcon" aria-hidden="true"></span>
+<h2 id="modalTitle"></h2>
+<p id="modalBody"></p>
+<div class="mBtns">
+<button type="button" id="modalCancel"></button>
+<button type="button" id="modalOk"></button>
+</div>
+</div>
+</div>
+<script>window.QUIZ_SLUG='number-gender';</script>
+<script src="../assets/engine.js"></script>
+</body>
+</html>
