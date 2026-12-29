@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <title>সমাস কুইজ | ভিডিও দেখে পরীক্ষা দাও</title>
-<meta name="description" content="সমাস কুইজ পরীক্ষা। ১০০ প্রশ্নে ৬০ মিনিট, যত নম্বরের পরীক্ষা দেবে সময় সেই অনুপাতে। সঠিক হলে ১ নম্বর, ভুল হলে ০.৫ কাটা।">
+<meta name="description" content="সমাস কুইজ পরীক্ষা। নিজে ঠিক করো কত নম্বরের পরীক্ষা দেবে, সর্বোচ্চ ১৫০ প্রশ্ন। প্রতি প্রশ্নে ৩৬ সেকেন্ড সময়, সঠিক হলে ১ নম্বর, ভুল হলে ০.৫ কাটা।">
 <script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');
 if(q==='dark'||q==='light')t=q;
 else{var sv=JSON.parse(localStorage.getItem('samasQuizTheme')||'null');
@@ -90,6 +90,7 @@ font:inherit;font-size:17px;font-weight:800;cursor:pointer;color:var(--ink)}
 .presets button:nth-child(5){background:rgba(230,90,170,.32);border-color:#E65AAA}
 #setupPreview{font-size:18px;font-weight:800;color:var(--head);margin:14px 0 0}
 #setupExamples{color:var(--mut);font-weight:700;margin:6px 0 0}
+#setupNote{color:var(--mut);font-size:13.5px;font-weight:600;margin:6px 0 0}
 #setupError{display:none;color:var(--bad);background:var(--badbg);border:2px solid var(--bad);
 border-radius:12px;padding:9px 13px;font-weight:800;margin:12px 0 0}
 #examArea{display:none}
@@ -153,15 +154,15 @@ background:var(--opt);color:var(--head);font:inherit;font-weight:700;cursor:poin
 <header>
 <button type="button" id="themeBtn" aria-label="দিন রাত থিম বদলাও"></button>
 <h1><span class="gold">সমাস</span> কুইজ<span class="under"></span></h1>
-<p class="scale">১০০ প্রশ্ন · ৬০ মিনিট</p>
+<p class="scale" id="scaleLine">২০ প্রশ্ন · ১২ মিনিট</p>
 <div class="rules">
-<span id="ruleTotal">মোট ১০০ প্রশ্ন</span><span>সঠিক হলে +১ নম্বর</span><span>ভুল হলে −০.৫ কাটা</span><span>না দাগালে ০</span><span id="ruleTime">সময় ৬০ মিনিট</span><span>সময় শেষে নিজে নিজে জমা</span>
+<span id="ruleTotal">মোট ২০ প্রশ্ন</span><span>সঠিক হলে +১ নম্বর</span><span>ভুল হলে −০.৫ কাটা</span><span>না দাগালে ০</span><span id="ruleTime">সময় ১২ মিনিট</span><span>সময় শেষে নিজে নিজে জমা</span>
 </div>
 </header>
 <section id="setup">
 <label for="countInput">কত নম্বরের পরীক্ষা দিতে চাও?</label>
 <div class="setupRow">
-<input id="countInput" type="text" inputmode="numeric" autocomplete="off" value="২০" aria-describedby="setupPreview setupExamples">
+<input id="countInput" type="text" inputmode="numeric" autocomplete="off" value="২০" aria-describedby="setupPreview setupExamples setupNote">
 <button type="button" id="startBtn">পরীক্ষা শুরু করো</button>
 </div>
 <div class="presets">
@@ -173,6 +174,7 @@ background:var(--opt);color:var(--head);font:inherit;font-weight:700;cursor:poin
 </div>
 <p id="setupPreview"></p>
 <p id="setupExamples">হিসাব: ১০ প্রশ্ন = ৬ মিনিট · ২০ প্রশ্ন = ১২ মিনিট · ৩০ প্রশ্ন = ১৮ মিনিট · ৪০ প্রশ্ন = ২৪ মিনিট · সর্বোচ্চ ১৫০ প্রশ্ন = ৯০ মিনিট</p>
+<p id="setupNote">ছোট্ট হিসাব: বারবার আসা প্রশ্নের আলাদা দল আছে ৬৭টা, তাই ১৫০ প্রশ্নে বারবার আসা সর্বোচ্চ ৬৭টা, বাকি ৮৩টা গুরুত্বপূর্ণ থেকে আসবে।</p>
 <p id="setupError" role="alert"></p>
 </section>
 <div id="examArea">
@@ -205,6 +207,19 @@ function validateCount(raw){
 function durationSeconds(n){return n*36;}
 function warnSecondsFor(n){return Math.max(5,Math.round(durationSeconds(n)/12));}
 function themeForHour(h){return (h>=18||h<6)?'dark':'light';}
+function poolGroupCount(db,pool){
+  var seen={};
+  db.forEach(function(q){if(q.pools.indexOf(pool)>=0)seen[groupKey(q)]=1;});
+  return Object.keys(seen).length;
+}
+/* The mix the setup preview promises and selection delivers with this DB:
+   repeat is half (one extra on odd N) capped by its unique groups,
+   important fills everything else, recent stays 0 while important lasts. */
+function expectedMix(db,count){
+  count=validateCount(count)||100;
+  var repeat=Math.min(Math.ceil(count/2),poolGroupCount(db,'repeat'));
+  return {repeat:repeat,important:count-repeat,recent:0};
+}
 function selectQuestions(db,rng,count){
   rng=rng||Math.random;
   count=validateCount(count)||100;
@@ -213,9 +228,9 @@ function selectQuestions(db,rng,count){
   var important=db.filter(function(q){return q.pools.indexOf('important')>=0;});
   var recent=db.filter(function(q){return q.pools.indexOf('recent')>=0;});
   var picked={},pickedGroup={},out=[];
-  function take(list,n,tag,exactDraw){
-    var c=shuffle(list,rng),added=0,limit=exactDraw?Math.min(n,c.length):c.length;
-    for(var i=0;i<limit&&added<n;i++){
+  function take(list,n,tag){
+    var c=shuffle(list,rng),added=0;
+    for(var i=0;i<c.length&&added<n;i++){
       var g=groupKey(c[i]);
       if(!picked[c[i].id]&&!pickedGroup[g]){
         picked[c[i].id]=1;pickedGroup[g]=1;
@@ -224,11 +239,18 @@ function selectQuestions(db,rng,count){
     }
     return added;
   }
-  take(repeat,repeatTarget,'repeat',false);
-  take(important,importantTarget,'important',true);
-  if(out.length<count) take(recent,count-out.length,'recent',false);
-  if(out.length<count) take(important,count-out.length,'important',false);
-  if(out.length<count) take(db,count-out.length,'bank',false);
+  /* Half repeat, half important. Each pool is scanned to the end, so a
+     duplicate group that gets skipped is replaced by the NEXT item of the
+     same pool until its target is full. If repeat runs out first (67 unique
+     groups, so N above 134) the shortfall still comes from important.
+     Recent is used only when the important pool itself is exhausted and
+     duplicate slots still need filling. Bank is the last resort. Neither
+     recent nor bank is reached with this database at any N up to 150. */
+  take(repeat,repeatTarget,'repeat');
+  take(important,importantTarget,'important');
+  if(out.length<count) take(important,count-out.length,'important');
+  if(out.length<count) take(recent,count-out.length,'recent');
+  if(out.length<count) take(db,count-out.length,'bank');
   out=shuffle(out.slice(0,count),rng);
   return out.map(function(q){
     var order=shuffle(q.options.map(function(_,i){return i;}),rng);
@@ -598,8 +620,7 @@ function beginExam(state){
   document.getElementById('setup').style.display='none';
   document.getElementById('examArea').style.display='block';
   document.getElementById('foot').style.display='block';
-  document.getElementById('ruleTotal').textContent='মোট '+bn(qs.length)+' প্রশ্ন';
-  document.getElementById('ruleTime').textContent='সময় '+minutesText(qs.length);
+  paintHeader(qs.length);
   renderQuiz();
   updateBar();
   if(state.restored&&state.submitted){submitQuiz(state.auto);return;}
@@ -608,15 +629,26 @@ function beginExam(state){
   tick=setInterval(()=>{if(renderTimer()<=0)submitQuiz(true);},500);
 }
 /* setup: user writes how many marks, time follows 100 questions = 60 minutes */
+function paintHeader(n){
+  document.getElementById('scaleLine').textContent=bn(n)+' প্রশ্ন · '+minutesText(n);
+  document.getElementById('ruleTotal').textContent='মোট '+bn(n)+' প্রশ্ন';
+  document.getElementById('ruleTime').textContent='সময় '+minutesText(n);
+}
 const countInput=document.getElementById('countInput');
 const setupPreview=document.getElementById('setupPreview');
 const setupError=document.getElementById('setupError');
 function refreshSetup(){
   const n=validateCount(countInput.value);
   setupError.style.display='none';
-  setupPreview.textContent=n
-    ?bn(n)+' প্রশ্নের পরীক্ষা · সময় '+minutesText(n)
-    :'১ থেকে ১৫০ এর মধ্যে যেকোনো সংখ্যা লেখো';
+  if(n){
+    paintHeader(n);
+    var mix=expectedMix(DB,n);
+    setupPreview.textContent=bn(n)+' প্রশ্নের পরীক্ষা · সময় '+minutesText(n)
+      +' · বারবার আসা '+bn(mix.repeat)+' · গুরুত্বপূর্ণ '+bn(mix.important)
+      +(mix.recent?' · সাম্প্রতিক '+bn(mix.recent):'');
+  }else{
+    setupPreview.textContent='১ থেকে ১৫০ এর মধ্যে যেকোনো সংখ্যা লেখো';
+  }
   return n;
 }
 countInput.addEventListener('input',refreshSetup);
