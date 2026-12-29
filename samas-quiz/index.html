@@ -7,85 +7,133 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <title>সমাস কুইজ | ভিডিও দেখে পরীক্ষা দাও</title>
-<meta name="description" content="সমাস ভিডিও দেখার পর ১০০ প্রশ্নের কুইজ পরীক্ষা। সময় ৬০ মিনিট, সময় শেষ হলে উত্তর নিজে নিজে জমা হবে। প্রতি প্রশ্নে ১ নম্বর, ভুল উত্তরে ০.৫ কাটা।">
+<meta name="description" content="সমাস কুইজ পরীক্ষা। ১০০ প্রশ্নে ৬০ মিনিট, যত নম্বরের পরীক্ষা দেবে সময় সেই অনুপাতে। সঠিক হলে ১ নম্বর, ভুল হলে ০.৫ কাটা।">
+<script>(function(){var t=null;try{var q=new URLSearchParams(location.search).get('theme');
+if(q==='dark'||q==='light')t=q;
+else{var sv=JSON.parse(localStorage.getItem('samasQuizTheme')||'null');
+if(sv&&sv.day===new Date().toDateString()&&(sv.mode==='dark'||sv.mode==='light'))t=sv.mode;}}catch(e){}
+if(!t){var h=new Date().getHours();t=(h>=18||h<6)?'dark':'light';}
+document.documentElement.dataset.theme=t;})();</script>
 <style>
 :root{
---bg:#F3EEDF;--ink:#2B3245;--head:#17456B;--qbg:#E3ECF2;--qbd:#2C6185;
---okbg:#E2EFE0;--ok:#1E6B34;--badbg:#F9E3DC;--bad:#A8321F;
---note:#F7ECD2;--notebd:#8A5A12;--card:#FBF6E9;--opt:#F6F0DF;--mut:#68707F;--sel:#2C6185;--gold:#E9B44C}
+--bg1:#E7DCBE;--bg2:#DCCFA9;--ink:#2E2A1E;--head:#17456B;--qbg:#D8E5ED;--qbd:#2C6185;
+--okbg:#D9EACB;--ok:#1E6B34;--badbg:#F0D3C2;--bad:#A8321F;
+--note:#F2E2B4;--notebd:#8A5A12;--card1:#F3EBD2;--card2:#EEE2C2;--opt:#E9DFC2;--optbd:#C9B98C;
+--opthov:#E0D2AC;--sel:#2C6185;--selbg:#CFE0EA;--mut:#6B6046;--gold:#E9B44C;
+--barbg:rgba(231,220,190,.96);--footbg:rgba(231,220,190,.98);--prog:#CDBB8A;
+--cardbd:#D8C69A;--inputbg:#F6EFD8;--res1:#E4EBCB;--res2:#DCE8BE;
+--headgrad:linear-gradient(135deg,#123A5C 0%,#17506E 55%,#1D6A72 100%)}
+html[data-theme="dark"]{
+--bg1:#0B0F16;--bg2:#04060A;--ink:#E9E2CE;--head:#F0C96A;--qbg:#1B2A3A;--qbd:#5B93BC;
+--okbg:#14301D;--ok:#6FD68A;--badbg:#3A1B14;--bad:#FF9A7A;
+--note:#2C2510;--notebd:#E9B44C;--card1:#141B26;--card2:#0F151F;--opt:#1A222F;--optbd:#2F3D50;
+--opthov:#232E3F;--sel:#5B93BC;--selbg:#1E3A52;--mut:#A7AEC0;--gold:#E9B44C;
+--barbg:rgba(8,11,17,.96);--footbg:rgba(8,11,17,.98);--prog:#26303F;
+--cardbd:#2A3648;--inputbg:#0C121B;--res1:#12241A;--res2:#0E1E15;
+--headgrad:linear-gradient(135deg,#0A1F33 0%,#0E3049 55%,#0F3D42 100%)}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);line-height:1.6;
 font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
 background:
-radial-gradient(900px 500px at 85% -5%,rgba(233,180,76,.20),transparent 60%),
-radial-gradient(800px 600px at -10% 30%,rgba(44,97,133,.14),transparent 60%),
-linear-gradient(180deg,#F6F1E2 0%,#F1EBD8 55%,#EDE5D0 100%);
+radial-gradient(900px 500px at 85% -5%,rgba(233,180,76,.16),transparent 60%),
+radial-gradient(800px 600px at -10% 30%,rgba(44,97,133,.12),transparent 60%),
+linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
 background-attachment:fixed}
 .wrap{max-width:820px;margin:0 auto;padding:16px 14px 110px}
 header{position:relative;overflow:hidden;color:#F7F3E8;border-radius:24px;
-padding:34px 26px 26px;margin:10px 0 16px;
+padding:26px 26px 22px;margin:10px 0 16px;
 background:
-radial-gradient(420px 240px at 92% 0%,rgba(233,180,76,.35),transparent 65%),
-radial-gradient(300px 300px at -5% 110%,rgba(64,145,160,.45),transparent 65%),
-linear-gradient(135deg,#123A5C 0%,#17506E 55%,#1D6A72 100%);
+radial-gradient(420px 240px at 92% 0%,rgba(233,180,76,.32),transparent 65%),
+radial-gradient(300px 300px at -5% 110%,rgba(64,145,160,.40),transparent 65%),
+var(--headgrad);
 box-shadow:0 14px 34px rgba(18,58,92,.32)}
 header::after{content:"সমাস";position:absolute;right:-8px;bottom:-46px;
 font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:150px;font-weight:800;
 color:rgba(247,243,232,.07);line-height:1;pointer-events:none}
-.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;
-color:#F3D492;border:1px solid rgba(243,212,146,.55);border-radius:999px;padding:3px 13px;margin-bottom:12px}
+#themeBtn{position:absolute;top:14px;right:14px;z-index:2;min-height:44px;padding:8px 16px;
+border-radius:999px;border:2px solid rgba(243,212,146,.7);background:rgba(10,20,32,.45);
+color:#F3D492;font:inherit;font-weight:800;cursor:pointer}
+#themeBtn:active{transform:scale(.96)}
+.scale{font-size:19px;font-weight:800;color:#F3D492;position:relative;z-index:1;margin:2px 0 0}
 header h1{margin:0 0 8px;line-height:1.12;
 font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif;
 font-size:clamp(42px,9vw,64px);font-weight:800;letter-spacing:.01em}
 header h1 .gold{color:var(--gold)}
 header h1 .under{display:block;width:118px;height:6px;border-radius:99px;margin-top:8px;
 background:linear-gradient(90deg,var(--gold),rgba(233,180,76,0))}
-header p{margin:6px 0;color:#EAF0EC;max-width:62ch;position:relative;z-index:1}
-header p b{color:#F3D492}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
-.rules span{background:rgba(247,243,232,.13);border:1px solid rgba(247,243,232,.4);
-border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600}
+.rules span{border:2px solid;border-radius:999px;padding:5px 14px;font-size:15px;font-weight:800}
+.rules span:nth-child(1){background:rgba(46,160,180,.28);border-color:#4FC3D9;color:#CFF3FA}
+.rules span:nth-child(2){background:rgba(52,180,90,.28);border-color:#5BD98A;color:#D9F7E2}
+.rules span:nth-child(3){background:rgba(220,70,50,.30);border-color:#FF8A70;color:#FFE0D6}
+.rules span:nth-child(4){background:rgba(233,180,76,.30);border-color:#E9B44C;color:#FFF0C8}
+.rules span:nth-child(5){background:rgba(150,100,230,.32);border-color:#B894F5;color:#EBDFFC}
+.rules span:nth-child(6){background:rgba(230,90,170,.28);border-color:#F58AC6;color:#FDE0F1}
+#setup{background:linear-gradient(180deg,var(--card1),var(--card2));border:2px solid var(--cardbd);
+border-radius:20px;padding:22px;margin:0 0 16px;box-shadow:0 6px 20px rgba(60,45,10,.12)}
+#setup label{display:block;font-size:20px;font-weight:800;color:var(--head);margin-bottom:10px}
+.setupRow{display:flex;gap:10px;flex-wrap:wrap}
+#countInput{flex:1 1 160px;min-height:58px;font:inherit;font-size:26px;font-weight:800;text-align:center;
+color:var(--ink);background:var(--inputbg);border:3px solid var(--qbd);border-radius:14px;padding:8px}
+#startBtn{flex:1 1 200px;min-height:58px;border:0;border-radius:14px;font:inherit;font-size:20px;
+font-weight:800;cursor:pointer;background:linear-gradient(135deg,#1E6B34,#2C9A52);color:#F7F3E8;
+box-shadow:0 6px 16px rgba(30,107,52,.35)}
+#startBtn:active{transform:scale(.98)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.presets button{flex:1;min-width:70px;min-height:50px;border-radius:13px;border:2px solid;
+font:inherit;font-size:17px;font-weight:800;cursor:pointer;color:var(--ink)}
+.presets button:active{transform:scale(.96)}
+.presets button:nth-child(1){background:rgba(46,160,180,.30);border-color:#2EA0B4}
+.presets button:nth-child(2){background:rgba(52,180,90,.30);border-color:#34B45A}
+.presets button:nth-child(3){background:rgba(233,180,76,.38);border-color:#C9922A}
+.presets button:nth-child(4){background:rgba(150,100,230,.34);border-color:#9664E6}
+.presets button:nth-child(5){background:rgba(230,90,170,.32);border-color:#E65AAA}
+#setupPreview{font-size:18px;font-weight:800;color:var(--head);margin:14px 0 0}
+#setupExamples{color:var(--mut);font-weight:700;margin:6px 0 0}
+#setupError{display:none;color:var(--bad);background:var(--badbg);border:2px solid var(--bad);
+border-radius:12px;padding:9px 13px;font-weight:800;margin:12px 0 0}
+#examArea{display:none}
 #timer{padding:2px 14px;border-radius:999px;border:2px solid transparent;white-space:nowrap;font-variant-numeric:tabular-nums}
 #timer.warn{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(243,238,223,.94);backdrop-filter:blur(8px);
+.bar{position:sticky;top:0;z-index:5;background:var(--barbg);backdrop-filter:blur(8px);
 padding:10px 4px;border-bottom:2px solid var(--qbd);display:flex;justify-content:space-between;
 gap:10px;flex-wrap:wrap;font-weight:700;color:var(--head)}
-.prog{height:10px;background:#E0D6BC;border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.prog{height:10px;background:var(--prog);border-radius:99px;overflow:hidden;margin:8px 0 16px}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sel),#1D6A72);transition:width .25s}
-.q{background:linear-gradient(180deg,#FCF8EE,#F9F3E2);border:1px solid #E3D8BE;
+.q{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--cardbd);
 border-left:6px solid var(--qbd);border-radius:16px;padding:17px;margin:0 0 14px;
 box-shadow:0 3px 10px rgba(90,74,40,.07)}
 .q h2{font-size:18.5px;margin:0 0 12px;color:var(--head);font-weight:700}
 .meta{font-size:12.5px;color:var(--mut);margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chip{background:var(--qbg);color:var(--qbd);border:1px solid #B9CFDE;border-radius:999px;padding:1px 10px;font-weight:700}
+.chip{background:var(--qbg);color:var(--qbd);border:1px solid var(--qbd);border-radius:999px;padding:1px 10px;font-weight:700}
 .mark{display:none;margin-left:auto;font-size:14px;font-weight:800;border-radius:999px;padding:2px 13px;border:2px solid}
 .mark.good{display:inline-block;background:var(--okbg);color:var(--ok);border-color:var(--ok)}
 .mark.bad{display:inline-block;background:var(--badbg);color:var(--bad);border-color:var(--bad)}
 .mark.blank{display:inline-block;background:var(--note);color:var(--notebd);border-color:var(--notebd)}
 .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;min-height:48px;
-padding:11px 13px;margin:8px 0;background:var(--opt);border:2px solid #DDD2B4;border-radius:13px;
+padding:11px 13px;margin:8px 0;background:var(--opt);border:2px solid var(--optbd);border-radius:13px;
 font:inherit;color:var(--ink);cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
-.opt:hover{border-color:#B9CFDE;background:#F3EDD8}
+.opt:hover{border-color:var(--qbd);background:var(--opthov)}
 .opt:active{transform:scale(.985)}
 .opt .lt{flex:0 0 28px;height:28px;border-radius:50%;background:var(--qbg);color:var(--qbd);display:grid;place-items:center;font-weight:800}
-.opt.sel{border-color:var(--sel);background:#DEEAF1}
+.opt.sel{border-color:var(--sel);background:var(--selbg)}
 .opt.sel .lt{background:var(--sel);color:#F7F3E8}
 .opt.correct{border-color:var(--ok);background:var(--okbg)}
 .opt.correct .lt{background:var(--ok);color:#F7F3E8}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
 .opt.wrong .lt{background:var(--bad);color:#F7F3E8}
 .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
-.exp{display:none;margin-top:12px;background:var(--note);border:1px solid #DEC27F;
+.exp{display:none;margin-top:12px;background:var(--note);border:1px solid var(--notebd);
 border-left:5px solid var(--notebd);border-radius:12px;padding:11px 13px;font-size:15px}
 .exp b{color:var(--notebd)}
 .src{font-size:12.5px;color:var(--mut);margin-top:8px}
-.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,226,.97);
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--footbg);
 border-top:2px solid var(--qbd);padding:12px}
 .foot .in{max-width:820px;margin:0 auto;display:flex;gap:10px}
 button.big{flex:1;min-height:54px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
 #submit{background:linear-gradient(135deg,#1E6B34,#2C7A45);color:#F7F3E8;box-shadow:0 6px 16px rgba(30,107,52,.3)}
 #again{background:linear-gradient(135deg,#17456B,#1D6A72);color:#F7F3E8;flex:.85}
-#result{display:none;background:linear-gradient(180deg,#F2F6E9,#EAF2DF);border:3px solid var(--ok);
+#result{display:none;background:linear-gradient(180deg,var(--res1),var(--res2));border:3px solid var(--ok);
 border-radius:20px;padding:24px;margin:16px 0;text-align:center;box-shadow:0 8px 22px rgba(30,107,52,.14)}
 #result .score{font-size:56px;font-weight:800;color:var(--head);line-height:1.1;
 font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
@@ -94,7 +142,7 @@ font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
 .g{background:var(--okbg);color:var(--ok)}.r{background:var(--badbg);color:var(--bad)}.n{background:var(--note);color:var(--notebd)}
 .filters{display:none;gap:8px;margin:14px 0}
 .filters button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--qbd);
-background:#F6F0DF;color:var(--head);font:inherit;font-weight:700;cursor:pointer}
+background:var(--opt);color:var(--head);font:inherit;font-weight:700;cursor:pointer}
 .filters button.on{background:var(--qbd);color:#F7F3E8}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -103,16 +151,32 @@ background:#F6F0DF;color:var(--head);font:inherit;font-weight:700;cursor:pointer
 <body>
 <div class="wrap">
 <header>
-<span class="kicker">বাংলা ব্যাকরণ পরীক্ষা</span>
+<button type="button" id="themeBtn" aria-label="দিন রাত থিম বদলাও"></button>
 <h1><span class="gold">সমাস</span> কুইজ<span class="under"></span></h1>
-<p>সমাসের ভিডিওটা দেখা শেষ? এবার নিজেকে যাচাই করো। এই পেজের লিংক ভিডিওর description এ দেওয়া আছে, যাতে ভিডিও দেখেই সরাসরি পরীক্ষায় বসতে পারো।</p>
-<p><b>Refresh করলে বা পেজ আবার খুললে একই সেট, দাগানো উত্তর আর বাকি সময় থেকে যাবে</b>, যেখানে ছিলে সেখান থেকেই আবার শুরু করতে পারবে। নতুন সেটে পরীক্ষা দিতে চাইলে নিচের <b>“নতুন পরীক্ষা দাও”</b> button চাপো, তখন প্রশ্নব্যাংক থেকে নতুন করে ১০০ প্রশ্ন সাজানো হবে।</p>
-<p><b>নতুন পরীক্ষা শুরুর সঙ্গে সঙ্গে ৬০ মিনিটের countdown শুরু হবে।</b> উপরের sticky বারে বাকি সময় সবসময় দেখা যাবে। শেষ ৫ মিনিটে সময় লাল হয়ে সতর্ক করবে, আর সময় শেষ হলে উত্তর নিজে নিজে জমা হয়ে নম্বর ও সঠিক উত্তর দেখাবে।</p>
+<p class="scale">১০০ প্রশ্ন · ৬০ মিনিট</p>
 <div class="rules">
-<span>মোট ১০০ প্রশ্ন</span><span>সঠিক হলে ১ নম্বর</span><span>ভুল হলে ০.৫ কাটা</span><span>না দাগালে ০</span><span>সময় ৬০ মিনিট</span><span>সময় শেষে নিজে নিজে জমা</span>
+<span id="ruleTotal">মোট ১০০ প্রশ্ন</span><span>সঠিক হলে +১ নম্বর</span><span>ভুল হলে −০.৫ কাটা</span><span>না দাগালে ০</span><span id="ruleTime">সময় ৬০ মিনিট</span><span>সময় শেষে নিজে নিজে জমা</span>
 </div>
 </header>
-<div class="bar"><span id="answered">দাগানো হয়েছে: ০ / ১০০</span><span id="timer" role="timer" aria-label="বাকি সময়">বাকি সময়: ৬০:০০</span></div>
+<section id="setup">
+<label for="countInput">কত নম্বরের পরীক্ষা দিতে চাও?</label>
+<div class="setupRow">
+<input id="countInput" type="text" inputmode="numeric" autocomplete="off" value="২০" aria-describedby="setupPreview setupExamples">
+<button type="button" id="startBtn">পরীক্ষা শুরু করো</button>
+</div>
+<div class="presets">
+<button type="button" data-n="10">১০ নম্বর</button>
+<button type="button" data-n="20">২০ নম্বর</button>
+<button type="button" data-n="50">৫০ নম্বর</button>
+<button type="button" data-n="100">১০০ নম্বর</button>
+<button type="button" data-n="150">১৫০ নম্বর</button>
+</div>
+<p id="setupPreview"></p>
+<p id="setupExamples">হিসাব: ১০ প্রশ্ন = ৬ মিনিট · ২০ প্রশ্ন = ১২ মিনিট · ৩০ প্রশ্ন = ১৮ মিনিট · ৪০ প্রশ্ন = ২৪ মিনিট · সর্বোচ্চ ১৫০ প্রশ্ন = ৯০ মিনিট</p>
+<p id="setupError" role="alert"></p>
+</section>
+<div id="examArea">
+<div class="bar"><span id="answered">দাগানো হয়েছে: ০ / ২০</span><span id="timer" role="timer" aria-label="বাকি সময়">বাকি সময়: ১২:০০</span></div>
 <div class="prog"><i id="progfill"></i></div>
 <section id="result" aria-live="polite"></section>
 <div class="filters" id="filters">
@@ -120,9 +184,9 @@ background:#F6F0DF;color:var(--head);font:inherit;font-weight:700;cursor:pointer
 <button type="button" id="fWrong">শুধু ভুল আর বাদ যাওয়া</button>
 </div>
 <main id="quiz"></main>
-<p class="src">প্রশ্নের উৎস প্রতি প্রশ্নের নিচে দেওয়া আছে। প্রশ্ন নেওয়া হয়েছে বিগত পরীক্ষার প্রশ্নব্যাংক, Sheet 6 এর সমাস অংশ আর বাংলা ব্যাকরণ বইয়ের সমাস অধ্যায়ের উদাহরণ থেকে।</p>
 </div>
-<div class="foot"><div class="in">
+</div>
+<div class="foot" id="foot" style="display:none"><div class="in">
 <button type="button" class="big" id="submit">উত্তর জমা দাও</button>
 <button type="button" class="big" id="again">নতুন পরীক্ষা দাও</button>
 </div></div>
@@ -131,8 +195,20 @@ const DB = [{"q":"সমাস শব্দের অর্থ কী","options"
 /*CORE_START*/
 function shuffle(a,rng){rng=rng||Math.random;a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rng()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function groupKey(q){return q.group||('id'+q.id);}
-function selectQuestions(db,rng){
+function validateCount(raw){
+  var t=String(raw===null||raw===undefined?'':raw).trim()
+    .replace(/[০-৯]/g,function(d){return '০১২৩৪৫৬৭৮৯'.indexOf(d);});
+  if(!/^\d+$/.test(t))return null;
+  var n=parseInt(t,10);
+  return (n>=1&&n<=150)?n:null;
+}
+function durationSeconds(n){return n*36;}
+function warnSecondsFor(n){return Math.max(5,Math.round(durationSeconds(n)/12));}
+function themeForHour(h){return (h>=18||h<6)?'dark':'light';}
+function selectQuestions(db,rng,count){
   rng=rng||Math.random;
+  count=validateCount(count)||100;
+  var repeatTarget=Math.ceil(count/2),importantTarget=count-repeatTarget;
   var repeat=db.filter(function(q){return q.pools.indexOf('repeat')>=0;});
   var important=db.filter(function(q){return q.pools.indexOf('important')>=0;});
   var recent=db.filter(function(q){return q.pools.indexOf('recent')>=0;});
@@ -148,12 +224,12 @@ function selectQuestions(db,rng){
     }
     return added;
   }
-  take(repeat,50,'repeat',false);
-  take(important,50,'important',true);
-  if(out.length<100) take(recent,100-out.length,'recent',false);
-  if(out.length<100) take(important,100-out.length,'important',false);
-  if(out.length<100) take(db,100-out.length,'bank',false);
-  out=shuffle(out.slice(0,100),rng);
+  take(repeat,repeatTarget,'repeat',false);
+  take(important,importantTarget,'important',true);
+  if(out.length<count) take(recent,count-out.length,'recent',false);
+  if(out.length<count) take(important,count-out.length,'important',false);
+  if(out.length<count) take(db,count-out.length,'bank',false);
+  out=shuffle(out.slice(0,count),rng);
   return out.map(function(q){
     var order=shuffle(q.options.map(function(_,i){return i;}),rng);
     return {id:q.id,q:q.q,options:order.map(function(i){return q.options[i];}),
@@ -176,10 +252,29 @@ function formatClock(totalSeconds){
   var m=String(Math.floor(t/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');
   return m+':'+s;
 }
-function timerPhase(remaining){
+function timerPhase(remaining,warnSeconds){
   if(remaining<=0)return 'expired';
-  if(remaining<=WARN_SECONDS)return 'warn';
+  if(remaining<=(warnSeconds===undefined?WARN_SECONDS:warnSeconds))return 'warn';
   return 'normal';
+}
+/* Only a real exam stays as source. Book, website, sheet, telegram and
+   question bank names are stripped; nothing left means no source line. */
+function examSource(source){
+  var drop=/Sheet 6|Lyanna|LiveExam|Question bank|বাংলা ভাষা ও সাহিত্য জিজ্ঞাসা|ব্যাংক পরীক্ষায় সমাস থেকে আসা প্রশ্ন/;
+  var out=[];
+  String(source||'').split(';').forEach(function(seg){
+    seg=seg.trim().replace(/^also in\s+/i,'').replace(/\s*P34 resolved[\s\S]*$/,'');
+    if(!seg||/^original flag/i.test(seg)||drop.test(seg))return;
+    var parts=seg.split(',').map(function(x){return x.trim();}).filter(Boolean);
+    parts=parts.filter(function(x){
+      return !/^(DIAGONAL Job Solution|Recent Job Solution.*|Bigoto Proshno.*|Byakkhasoho|LiveMCQ.*|Matrix Job Solution)$/i.test(x)
+        &&!/^book page/i.test(x)&&!/^PDF p/i.test(x)&&!/^printed Q\d+$/i.test(x)
+        &&!/^Set [A-Z] Q\d+$/i.test(x)&&!/^Q\d+$/i.test(x);
+    });
+    var name=parts.join(', ').replace(/\s*\[[^\]]*\]/g,'').replace(/\s+Q\d+$/,'').trim();
+    if(name&&out.indexOf(name)<0)out.push(name);
+  });
+  return out.join('; ');
 }
 function makeSubmitGate(){
   var done=false;
@@ -311,7 +406,7 @@ function makeRuleNote(q){
 var STATE_KEY='samasQuizStateV1';
 function serializeState(state){
   return JSON.stringify({
-    v:1,
+    v:2,count:state.qs.length,
     items:state.qs.map(function(q){return {id:q.id,order:q.order,via:q.via};}),
     answers:state.answers,
     deadline:state.deadline,
@@ -343,16 +438,18 @@ function rebuildQuestions(db,items){
 function parseState(json,db){
   var st;
   try{st=JSON.parse(json);}catch(e){return null;}
-  if(!st||st.v!==1||!Array.isArray(st.items)||st.items.length!==100)return null;
-  if(!Array.isArray(st.answers)||st.answers.length!==100)return null;
+  if(!st||(st.v!==1&&st.v!==2)||!Array.isArray(st.items))return null;
+  var count=st.v===1?100:validateCount(st.count);
+  if(!count||st.items.length!==count)return null;
+  if(!Array.isArray(st.answers)||st.answers.length!==count)return null;
   if(typeof st.deadline!=='number'||!(st.deadline>0))return null;
-  for(var i=0;i<100;i++){
+  for(var i=0;i<count;i++){
     var a=st.answers[i];
     if(a!==null&&(a<0||a>3||Math.floor(a)!==a))return null;
   }
   var qs=rebuildQuestions(db,st.items);
   if(!qs)return null;
-  return {qs:qs,answers:st.answers.slice(),deadline:st.deadline,
+  return {qs:qs,answers:st.answers.slice(),deadline:st.deadline,count:count,
     submitted:!!st.submitted,auto:!!st.auto,
     remainingAtSubmit:(typeof st.remainingAtSubmit==='number'?st.remainingAtSubmit:null)};
 }
@@ -367,16 +464,12 @@ const BN='০১২৩৪৫৬৭৮৯';
 const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
 const letters=['ক','খ','গ','ঘ'];
 const poolName={repeat:'বারবার আসা',important:'গুরুত্বপূর্ণ',recent:'সাম্প্রতিক',bank:'প্রশ্নব্যাংক'};
-let restored=null;
-try{restored=parseState(localStorage.getItem(STATE_KEY),DB);}catch(e){restored=null;}
-const qs=restored?restored.qs:selectQuestions(DB);
-const answers=restored?restored.answers:new Array(qs.length).fill(null);
-let submitted=false;
-let frozenRemaining=restored?restored.remainingAtSubmit:null;
+let qs=[],answers=[],deadline=0,submitted=false,frozenRemaining=null;
+let syncedAnswers=[],guardSaves=false,tick=null;
 const submitGate=makeSubmitGate();
-const deadline=restored?restored.deadline:Date.now()+QUIZ_SECONDS*1000;
-let syncedAnswers=answers.slice();
-let guardSaves=!!restored;
+const quiz=document.getElementById('quiz');
+const timerEl=document.getElementById('timer');
+function warnNow(){return warnSecondsFor(qs.length||100);}
 function storedRaw(){
   try{return localStorage.getItem(STATE_KEY);}catch(e){return null;}
 }
@@ -386,9 +479,6 @@ function saveState(extra){
       const raw=storedRaw();
       let st=null;try{st=raw?JSON.parse(raw):null;}catch(e){st=null;}
       if(!st||st.deadline!==deadline||(st.submitted&&!submitted)){
-        /* Another tab cleared the state, started a new exam, or already
-           submitted. Never overwrite it with this stale tab, adopt the
-           stored exam instead. */
         location.reload();return;
       }
       if(Array.isArray(st.answers)&&st.answers.length===answers.length&&!submitted){
@@ -404,29 +494,40 @@ function saveState(extra){
     guardSaves=true;
   }catch(e){}
 }
-if(!restored)saveState();
-const quiz=document.getElementById('quiz');
-qs.forEach((q,qi)=>{
-  const sec=document.createElement('section');sec.className='q';sec.dataset.i=qi;
-  const meta=document.createElement('div');meta.className='meta';
-  meta.innerHTML='<span class="chip">'+poolName[q.via]+'</span><span class="mark"></span>';
-  const h=document.createElement('h2');h.textContent=bn(qi+1)+'. '+q.q;
-  sec.append(meta,h);
-  q.options.forEach((op,oi)=>{
-    const b=document.createElement('button');b.type='button';b.className='opt';
-    b.innerHTML='<span class="lt">'+letters[oi]+'</span><span></span>';
-    if(answers[qi]===oi)b.classList.add('sel');
-    b.lastChild.textContent=op;
-    b.onclick=()=>{if(submitted)return;answers[qi]=oi;
-      sec.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel');updateBar();saveState();};
-    sec.appendChild(b);
+function minutesText(n){
+  const sec=durationSeconds(n);
+  return sec%60===0?bn(sec/60)+' মিনিট':bn(formatClock(sec))+' মিনিট';
+}
+function renderQuiz(){
+  quiz.innerHTML='';
+  qs.forEach((q,qi)=>{
+    const sec=document.createElement('section');sec.className='q';sec.dataset.i=qi;
+    const meta=document.createElement('div');meta.className='meta';
+    meta.innerHTML='<span class="chip">'+poolName[q.via]+'</span><span class="mark"></span>';
+    const h=document.createElement('h2');h.textContent=bn(qi+1)+'. '+q.q;
+    sec.append(meta,h);
+    q.options.forEach((op,oi)=>{
+      const b=document.createElement('button');b.type='button';b.className='opt';
+      b.innerHTML='<span class="lt">'+letters[oi]+'</span><span></span>';
+      if(answers[qi]===oi)b.classList.add('sel');
+      b.lastChild.textContent=op;
+      b.onclick=()=>{if(submitted)return;answers[qi]=oi;
+        sec.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
+        b.classList.add('sel');updateBar();saveState();};
+      sec.appendChild(b);
+    });
+    const exp=document.createElement('div');exp.className='exp';
+    exp.innerHTML='<b class="noteLabel"></b> ';exp.append(document.createTextNode(makeRuleNote(q)));
+    sec.appendChild(exp);
+    const srcText=examSource(q.source);
+    if(srcText){
+      const src=document.createElement('div');src.className='src';
+      src.textContent='পরীক্ষার উৎস: '+srcText;
+      sec.appendChild(src);
+    }
+    quiz.appendChild(sec);
   });
-  const exp=document.createElement('div');exp.className='exp';
-  exp.innerHTML='<b class="noteLabel"></b> ';exp.append(document.createTextNode(makeRuleNote(q)));
-  const src=document.createElement('div');src.className='src';src.textContent='উৎস: '+q.source;
-  sec.append(exp,src);quiz.appendChild(sec);
-});
+}
 function refreshSelections(){
   if(submitted)return;
   [...quiz.children].forEach((sec,qi)=>{
@@ -439,22 +540,20 @@ function refreshSelections(){
 function updateBar(){
   const n=answers.filter(a=>a!==null).length;
   document.getElementById('answered').textContent='দাগানো হয়েছে: '+bn(n)+' / '+bn(qs.length);
-  document.getElementById('progfill').style.width=(n/qs.length*100)+'%';
+  document.getElementById('progfill').style.width=(qs.length?n/qs.length*100:0)+'%';
 }
-const timerEl=document.getElementById('timer');
 function renderTimer(){
   const left=remainingSeconds(deadline,Date.now());
   timerEl.textContent='বাকি সময়: '+bn(formatClock(left));
-  timerEl.classList.toggle('warn',timerPhase(left)!=='normal');
+  timerEl.classList.toggle('warn',timerPhase(left,warnNow())!=='normal');
   return left;
 }
-let tick=null;
 function stopTimer(auto){
   if(tick!==null){clearInterval(tick);tick=null;}
   if(auto){timerEl.textContent='বাকি সময়: '+bn(formatClock(0));timerEl.classList.add('warn');}
   else if(frozenRemaining!==null){
     timerEl.textContent='বাকি সময়: '+bn(formatClock(frozenRemaining));
-    timerEl.classList.toggle('warn',timerPhase(frozenRemaining)!=='normal');
+    timerEl.classList.toggle('warn',timerPhase(frozenRemaining,warnNow())!=='normal');
   }
   else renderTimer();
 }
@@ -484,13 +583,65 @@ function submitQuiz(auto){
   res.style.display='block';
   res.innerHTML=(auto?'<div><b>সময় শেষ। উত্তর নিজে নিজে জমা হয়েছে।</b></div>':'')+'<div>তোমার নম্বর</div><div class="score">'+bn(r.score)+' / '+bn(r.total)+'</div>'+
     '<div class="stats"><span class="g">সঠিক: '+bn(r.correct)+'</span><span class="r">ভুল: '+bn(r.wrong)+' (কাটা '+bn(r.wrong*0.5)+')</span><span class="n">বাদ: '+bn(r.blank)+'</span></div>'+
-    '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। প্রতি প্রশ্নের উপরে +'+bn(1)+' / \u2212'+bn('0.5')+' / '+bn(0)+' mark badge আছে, আর নিচে সহজ ভাষায় rule note ও উৎস দেখে নাও।</p>';
+    '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। প্রতি প্রশ্নের উপরে +'+bn(1)+' / \u2212'+bn('0.5')+' / '+bn(0)+' mark badge আর নিচে সহজ ভাষায় rule note দেখে নাও।</p>';
   document.getElementById('submit').style.display='none';
   document.getElementById('again').style.display='block';
   document.getElementById('filters').style.display='flex';
   res.scrollIntoView({behavior:'smooth'});
   return true;
 }
+function beginExam(state){
+  qs=state.qs;answers=state.answers;deadline=state.deadline;
+  frozenRemaining=(state.remainingAtSubmit===undefined?null:state.remainingAtSubmit);
+  syncedAnswers=answers.slice();
+  guardSaves=!!state.restored;
+  document.getElementById('setup').style.display='none';
+  document.getElementById('examArea').style.display='block';
+  document.getElementById('foot').style.display='block';
+  document.getElementById('ruleTotal').textContent='মোট '+bn(qs.length)+' প্রশ্ন';
+  document.getElementById('ruleTime').textContent='সময় '+minutesText(qs.length);
+  renderQuiz();
+  updateBar();
+  if(state.restored&&state.submitted){submitQuiz(state.auto);return;}
+  if(state.restored&&remainingSeconds(deadline,Date.now())<=0){submitQuiz(true);return;}
+  renderTimer();
+  tick=setInterval(()=>{if(renderTimer()<=0)submitQuiz(true);},500);
+}
+/* setup: user writes how many marks, time follows 100 questions = 60 minutes */
+const countInput=document.getElementById('countInput');
+const setupPreview=document.getElementById('setupPreview');
+const setupError=document.getElementById('setupError');
+function refreshSetup(){
+  const n=validateCount(countInput.value);
+  setupError.style.display='none';
+  setupPreview.textContent=n
+    ?bn(n)+' প্রশ্নের পরীক্ষা · সময় '+minutesText(n)
+    :'১ থেকে ১৫০ এর মধ্যে যেকোনো সংখ্যা লেখো';
+  return n;
+}
+countInput.addEventListener('input',refreshSetup);
+countInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('startBtn').click();});
+document.querySelectorAll('.presets button').forEach(b=>{
+  b.onclick=()=>{countInput.value=bn(b.dataset.n);refreshSetup();countInput.focus();};
+});
+document.getElementById('startBtn').onclick=()=>{
+  const n=validateCount(countInput.value);
+  if(!n){
+    const rawNum=parseInt(String(countInput.value).trim().replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)),10);
+    setupError.textContent=rawNum>150
+      ?'সর্বোচ্চ ১৫০ প্রশ্ন দেওয়া যাবে। ১৫০ বা তার কম সংখ্যা লেখো, ১৫০ প্রশ্নে সময় ৯০ মিনিট।'
+      :'১ থেকে ১৫০ এর মধ্যে একটা সংখ্যা লেখো। যেমন ২০ লিখলে ২০ প্রশ্ন, সময় ১২ মিনিট।';
+    setupError.style.display='block';
+    countInput.focus();countInput.select();
+    return;
+  }
+  const picked=selectQuestions(DB,Math.random,n);
+  beginExam({qs:picked,answers:new Array(picked.length).fill(null),
+    deadline:Date.now()+durationSeconds(n)*1000,restored:false});
+  saveState();
+  window.scrollTo({top:0,behavior:'smooth'});
+};
+refreshSetup();
 document.getElementById('submit').onclick=()=>{
   if(submitted)return;
   if(remainingSeconds(deadline,Date.now())<=0){submitQuiz(true);return;}
@@ -498,24 +649,19 @@ document.getElementById('submit').onclick=()=>{
   if(blank>0&&!confirm(bn(blank)+'টা প্রশ্ন দাগানো হয়নি। তবু জমা দেবে? না দাগালে ০ নম্বর।'))return;
   submitQuiz(false);
 };
-renderTimer();
-tick=setInterval(()=>{if(renderTimer()<=0)submitQuiz(true);},500);
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&!submitted&&renderTimer()<=0)submitQuiz(true);
+  if(!document.hidden&&!submitted&&qs.length&&renderTimer()<=0)submitQuiz(true);
 });
 document.getElementById('again').onclick=()=>{
   if(!submitted){
     const done=answers.filter(a=>a!==null).length;
-    if(!confirm('নতুন পরীক্ষা শুরু করবে? এখনকার সেট, দাগানো '+bn(done)+'টা উত্তর আর বাকি সময় মুছে নতুন ১০০ প্রশ্ন আসবে।'))return;
+    if(!confirm('নতুন পরীক্ষা শুরু করবে? এখনকার সেট, দাগানো '+bn(done)+'টা উত্তর আর বাকি সময় মুছে যাবে।'))return;
   }
   try{localStorage.removeItem(STATE_KEY);}catch(e){}
   location.reload();
 };
-/* No pagehide save: every answer click already saves, and a stale tab
-   saving on pagehide would overwrite newer answers from another tab.
-   Instead sync live from other tabs through the storage event. */
 window.addEventListener('storage',e=>{
-  if(e.key!==STATE_KEY||e.newValue===null)return;
+  if(e.key!==STATE_KEY||e.newValue===null||!qs.length)return;
   let st=null;try{st=JSON.parse(e.newValue);}catch(err){return;}
   if(!st)return;
   if(st.deadline!==deadline||(st.submitted&&!submitted)){location.reload();return;}
@@ -525,11 +671,24 @@ window.addEventListener('storage',e=>{
   syncedAnswers=answers.slice();
   refreshSelections();
 });
+/* day night theme: auto by hour, toggle remembered for today */
+const themeBtn=document.getElementById('themeBtn');
+function paintThemeBtn(){
+  themeBtn.textContent=document.documentElement.dataset.theme==='dark'?'দিনের থিম':'রাতের থিম';
+}
+themeBtn.onclick=()=>{
+  const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem('samasQuizTheme',JSON.stringify({mode:next,day:new Date().toDateString()}));}catch(e){}
+  paintThemeBtn();
+};
+paintThemeBtn();
 if('serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-if(restored&&restored.submitted)submitQuiz(restored.auto);
-else if(restored&&remainingSeconds(deadline,Date.now())<=0)submitQuiz(true);
+let restored=null;
+try{restored=parseState(localStorage.getItem(STATE_KEY),DB);}catch(e){restored=null;}
+if(restored)beginExam(Object.assign({},restored,{restored:true}));
 const fAll=document.getElementById('fAll'),fWrong=document.getElementById('fWrong');
 function setFilter(wrongOnly){
   fAll.classList.toggle('on',!wrongOnly);fWrong.classList.toggle('on',wrongOnly);
@@ -538,7 +697,6 @@ function setFilter(wrongOnly){
 }
 fAll.onclick=()=>setFilter(false);
 fWrong.onclick=()=>setFilter(true);
-updateBar();
 </script>
 </body>
 </html>

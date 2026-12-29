@@ -1,7 +1,7 @@
 // Samas quiz offline shell: network first so updates arrive,
 // cache fallback so a refresh without internet still opens the exam page.
 // Exam state itself lives in localStorage, not here.
-const CACHE = 'samas-quiz-v1';
+const CACHE = 'samas-quiz-v2';
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
