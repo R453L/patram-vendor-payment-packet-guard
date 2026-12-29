@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>সমাস কুইজ | ভিডিও দেখে পরীক্ষা দাও</title>
-<meta name="description" content="সমাস ভিডিও দেখার পর ১০০ প্রশ্নের কুইজ পরীক্ষা। প্রতি প্রশ্নে ১ নম্বর, ভুল উত্তরে ০.৫ কাটা। প্রতিবার নতুন প্রশ্ন, নতুন সাজানো।">
+<meta name="description" content="সমাস ভিডিও দেখার পর ১০০ প্রশ্নের কুইজ পরীক্ষা। সময় ৬০ মিনিট, সময় শেষ হলে উত্তর নিজে নিজে জমা হবে। প্রতি প্রশ্নে ১ নম্বর, ভুল উত্তরে ০.৫ কাটা।">
 <style>
 :root{--bg:#FDF8EE;--ink:#1A1A1A;--head:#1B3A5C;--qbg:#E8EEF5;--qbd:#1B4F72;--okbg:#EAF4EC;--ok:#14632E;--badbg:#FDECEA;--bad:#B42318;--note:#FEF3C7;--notebd:#92400E;--card:#fff;--mut:#5b6472;--sel:#1B4F72}
 *{box-sizing:border-box}
@@ -15,6 +15,8 @@ header h1{margin:0 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.2}
 header p{margin:4px 0;opacity:.95}
 .rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .rules span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:14px}
+#timer{padding:2px 12px;border-radius:999px;border:2px solid transparent;white-space:nowrap}
+#timer.warn{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
 .bar{position:sticky;top:0;z-index:5;background:rgba(253,248,238,.96);backdrop-filter:blur(6px);padding:10px 2px;border-bottom:2px solid var(--qbd);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
 .prog{height:10px;background:#e5ddc8;border-radius:99px;overflow:hidden;margin:8px 0 16px}
 .prog i{display:block;height:100%;width:0;background:var(--sel);transition:width .25s}
@@ -58,11 +60,12 @@ button.big{flex:1;min-height:54px;border:0;border-radius:14px;font:inherit;font-
 <h1>সমাস কুইজ</h1>
 <p>সমাসের ভিডিওটা দেখা শেষ? এবার নিজেকে যাচাই করো। এই পেজের লিংক ভিডিওর description এ দেওয়া আছে, যাতে ভিডিও দেখেই সরাসরি পরীক্ষায় বসতে পারো।</p>
 <p>প্রতিবার পেজে ঢুকলেই প্রশ্নব্যাংক থেকে নতুন করে ১০০ প্রশ্ন সাজানো হয়। তাই বারবার পরীক্ষা দিলে প্রতিবারই নতুন সেট পাবে।</p>
+<p><b>পেজ খোলার সঙ্গে সঙ্গে ৬০ মিনিটের countdown শুরু হবে।</b> উপরের sticky বারে বাকি সময় সবসময় দেখা যাবে। শেষ ৫ মিনিটে সময় লাল হয়ে সতর্ক করবে, আর সময় শেষ হলে উত্তর নিজে নিজে জমা হয়ে নম্বর ও সঠিক উত্তর দেখাবে।</p>
 <div class="rules">
-<span>মোট ১০০ প্রশ্ন</span><span>সঠিক হলে ১ নম্বর</span><span>ভুল হলে ০.৫ কাটা</span><span>না দাগালে ০</span><span>সময় নিজের মতো</span>
+<span>মোট ১০০ প্রশ্ন</span><span>সঠিক হলে ১ নম্বর</span><span>ভুল হলে ০.৫ কাটা</span><span>না দাগালে ০</span><span>সময় ৬০ মিনিট</span><span>সময় শেষে নিজে নিজে জমা</span>
 </div>
 </header>
-<div class="bar"><span id="answered">দাগানো হয়েছে: ০ / ১০০</span><span id="timer">সময়: ০০:০০</span></div>
+<div class="bar"><span id="answered">দাগানো হয়েছে: ০ / ১০০</span><span id="timer" role="timer" aria-label="বাকি সময়">বাকি সময়: ৬০:০০</span></div>
 <div class="prog"><i id="progfill"></i></div>
 <section id="result" aria-live="polite"></section>
 <div class="filters" id="filters">
@@ -119,6 +122,25 @@ function scoreAttempt(qs,answers){
   });
   return {correct:correct,wrong:wrong,blank:blank,score:correct-wrong*0.5,total:qs.length};
 }
+var QUIZ_SECONDS=60*60,WARN_SECONDS=5*60;
+function remainingSeconds(deadlineMs,nowMs){return Math.max(0,Math.ceil((deadlineMs-nowMs)/1000));}
+function formatClock(totalSeconds){
+  var t=Math.max(0,Math.floor(totalSeconds));
+  var m=String(Math.floor(t/60)).padStart(2,'0'),s=String(t%60).padStart(2,'0');
+  return m+':'+s;
+}
+function timerPhase(remaining){
+  if(remaining<=0)return 'expired';
+  if(remaining<=WARN_SECONDS)return 'warn';
+  return 'normal';
+}
+function makeSubmitGate(){
+  var done=false;
+  return {
+    trySubmit:function(){if(done)return false;done=true;return true;},
+    isDone:function(){return done;}
+  };
+}
 /*CORE_END*/
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
@@ -126,7 +148,9 @@ const letters=['ক','খ','গ','ঘ'];
 const poolName={repeat:'বারবার আসা',important:'গুরুত্বপূর্ণ',recent:'সাম্প্রতিক',bank:'প্রশ্নব্যাংক'};
 const qs=selectQuestions(DB);
 const answers=new Array(qs.length).fill(null);
-let submitted=false,seconds=0;
+let submitted=false;
+const submitGate=makeSubmitGate();
+const deadline=Date.now()+QUIZ_SECONDS*1000;
 const quiz=document.getElementById('quiz');
 qs.forEach((q,qi)=>{
   const sec=document.createElement('section');sec.className='q';sec.dataset.i=qi;
@@ -153,13 +177,22 @@ function updateBar(){
   document.getElementById('answered').textContent='দাগানো হয়েছে: '+bn(n)+' / '+bn(qs.length);
   document.getElementById('progfill').style.width=(n/qs.length*100)+'%';
 }
-const tick=setInterval(()=>{seconds++;
-  const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
-  document.getElementById('timer').textContent='সময়: '+bn(m)+':'+bn(s);},1000);
-document.getElementById('submit').onclick=()=>{
-  const blank=answers.filter(a=>a===null).length;
-  if(blank>0&&!confirm(bn(blank)+'টা প্রশ্ন দাগানো হয়নি। তবু জমা দেবে? না দাগালে ০ নম্বর।'))return;
-  submitted=true;clearInterval(tick);
+const timerEl=document.getElementById('timer');
+function renderTimer(){
+  const left=remainingSeconds(deadline,Date.now());
+  timerEl.textContent='বাকি সময়: '+bn(formatClock(left));
+  timerEl.classList.toggle('warn',timerPhase(left)!=='normal');
+  return left;
+}
+let tick=null;
+function stopTimer(auto){
+  if(tick!==null){clearInterval(tick);tick=null;}
+  if(auto){timerEl.textContent='বাকি সময়: '+bn(formatClock(0));timerEl.classList.add('warn');}
+  else renderTimer();
+}
+function submitQuiz(auto){
+  if(!submitGate.trySubmit())return false;
+  submitted=true;stopTimer(auto);
   const r=scoreAttempt(qs,answers);
   qs.forEach((q,qi)=>{
     const sec=quiz.children[qi],opts=sec.querySelectorAll('.opt');
@@ -171,14 +204,27 @@ document.getElementById('submit').onclick=()=>{
   });
   const res=document.getElementById('result');
   res.style.display='block';
-  res.innerHTML='<div>তোমার নম্বর</div><div class="score">'+bn(r.score)+' / '+bn(r.total)+'</div>'+
+  res.innerHTML=(auto?'<div><b>সময় শেষ। উত্তর নিজে নিজে জমা হয়েছে।</b></div>':'')+'<div>তোমার নম্বর</div><div class="score">'+bn(r.score)+' / '+bn(r.total)+'</div>'+
     '<div class="stats"><span class="g">সঠিক: '+bn(r.correct)+'</span><span class="r">ভুল: '+bn(r.wrong)+' (কাটা '+bn(r.wrong*0.5)+')</span><span class="n">বাদ: '+bn(r.blank)+'</span></div>'+
     '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। নিচে প্রতিটি প্রশ্নের ব্যাখ্যা আর উৎস দেখে নাও।</p>';
   document.getElementById('submit').style.display='none';
   document.getElementById('again').style.display='block';
   document.getElementById('filters').style.display='flex';
   res.scrollIntoView({behavior:'smooth'});
+  return true;
+}
+document.getElementById('submit').onclick=()=>{
+  if(submitted)return;
+  if(remainingSeconds(deadline,Date.now())<=0){submitQuiz(true);return;}
+  const blank=answers.filter(a=>a===null).length;
+  if(blank>0&&!confirm(bn(blank)+'টা প্রশ্ন দাগানো হয়নি। তবু জমা দেবে? না দাগালে ০ নম্বর।'))return;
+  submitQuiz(false);
 };
+renderTimer();
+tick=setInterval(()=>{if(renderTimer()<=0)submitQuiz(true);},500);
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&!submitted&&renderTimer()<=0)submitQuiz(true);
+});
 document.getElementById('again').onclick=()=>location.reload();
 const fAll=document.getElementById('fAll'),fWrong=document.getElementById('fWrong');
 function setFilter(wrongOnly){
