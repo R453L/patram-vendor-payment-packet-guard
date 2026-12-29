@@ -3,61 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <title>সমাস কুইজ | ভিডিও দেখে পরীক্ষা দাও</title>
 <meta name="description" content="সমাস ভিডিও দেখার পর ১০০ প্রশ্নের কুইজ পরীক্ষা। সময় ৬০ মিনিট, সময় শেষ হলে উত্তর নিজে নিজে জমা হবে। প্রতি প্রশ্নে ১ নম্বর, ভুল উত্তরে ০.৫ কাটা।">
 <style>
-:root{--bg:#FDF8EE;--ink:#1A1A1A;--head:#1B3A5C;--qbg:#E8EEF5;--qbd:#1B4F72;--okbg:#EAF4EC;--ok:#14632E;--badbg:#FDECEA;--bad:#B42318;--note:#FEF3C7;--notebd:#92400E;--card:#fff;--mut:#5b6472;--sel:#1B4F72}
+:root{
+--bg:#F3EEDF;--ink:#2B3245;--head:#17456B;--qbg:#E3ECF2;--qbd:#2C6185;
+--okbg:#E2EFE0;--ok:#1E6B34;--badbg:#F9E3DC;--bad:#A8321F;
+--note:#F7ECD2;--notebd:#8A5A12;--card:#FBF6E9;--opt:#F6F0DF;--mut:#68707F;--sel:#2C6185;--gold:#E9B44C}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55}
+body{margin:0;color:var(--ink);line-height:1.6;
+font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+background:
+radial-gradient(900px 500px at 85% -5%,rgba(233,180,76,.20),transparent 60%),
+radial-gradient(800px 600px at -10% 30%,rgba(44,97,133,.14),transparent 60%),
+linear-gradient(180deg,#F6F1E2 0%,#F1EBD8 55%,#EDE5D0 100%);
+background-attachment:fixed}
 .wrap{max-width:820px;margin:0 auto;padding:16px 14px 110px}
-header{background:linear-gradient(135deg,#1B3A5C,#1B4F72);color:#fff;border-radius:18px;padding:26px 22px;margin:10px 0 16px;box-shadow:0 8px 24px rgba(27,58,92,.25)}
-header h1{margin:0 0 6px;font-size:clamp(26px,6vw,40px);line-height:1.2}
-header p{margin:4px 0;opacity:.95}
-.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.rules span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 12px;font-size:14px}
-#timer{padding:2px 12px;border-radius:999px;border:2px solid transparent;white-space:nowrap}
+header{position:relative;overflow:hidden;color:#F7F3E8;border-radius:24px;
+padding:34px 26px 26px;margin:10px 0 16px;
+background:
+radial-gradient(420px 240px at 92% 0%,rgba(233,180,76,.35),transparent 65%),
+radial-gradient(300px 300px at -5% 110%,rgba(64,145,160,.45),transparent 65%),
+linear-gradient(135deg,#123A5C 0%,#17506E 55%,#1D6A72 100%);
+box-shadow:0 14px 34px rgba(18,58,92,.32)}
+header::after{content:"সমাস";position:absolute;right:-8px;bottom:-46px;
+font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:150px;font-weight:800;
+color:rgba(247,243,232,.07);line-height:1;pointer-events:none}
+.kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;
+color:#F3D492;border:1px solid rgba(243,212,146,.55);border-radius:999px;padding:3px 13px;margin-bottom:12px}
+header h1{margin:0 0 8px;line-height:1.12;
+font-family:"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif;
+font-size:clamp(42px,9vw,64px);font-weight:800;letter-spacing:.01em}
+header h1 .gold{color:var(--gold)}
+header h1 .under{display:block;width:118px;height:6px;border-radius:99px;margin-top:8px;
+background:linear-gradient(90deg,var(--gold),rgba(233,180,76,0))}
+header p{margin:6px 0;color:#EAF0EC;max-width:62ch;position:relative;z-index:1}
+header p b{color:#F3D492}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.rules span{background:rgba(247,243,232,.13);border:1px solid rgba(247,243,232,.4);
+border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600}
+#timer{padding:2px 14px;border-radius:999px;border:2px solid transparent;white-space:nowrap;font-variant-numeric:tabular-nums}
 #timer.warn{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
-.bar{position:sticky;top:0;z-index:5;background:rgba(253,248,238,.96);backdrop-filter:blur(6px);padding:10px 2px;border-bottom:2px solid var(--qbd);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
-.prog{height:10px;background:#e5ddc8;border-radius:99px;overflow:hidden;margin:8px 0 16px}
-.prog i{display:block;height:100%;width:0;background:var(--sel);transition:width .25s}
-.q{background:var(--card);border:1px solid #e2d9c4;border-left:6px solid var(--qbd);border-radius:14px;padding:16px;margin:0 0 14px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.q h2{font-size:18px;margin:0 0 12px;color:var(--head);font-weight:700}
-.meta{font-size:12.5px;color:var(--mut);margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap}
-.chip{background:var(--qbg);color:var(--qbd);border:1px solid var(--qbd);border-radius:999px;padding:1px 9px;font-weight:700}
-.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;min-height:48px;padding:11px 13px;margin:8px 0;background:#fff;border:2px solid #d8d2bf;border-radius:12px;font:inherit;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.bar{position:sticky;top:0;z-index:5;background:rgba(243,238,223,.94);backdrop-filter:blur(8px);
+padding:10px 4px;border-bottom:2px solid var(--qbd);display:flex;justify-content:space-between;
+gap:10px;flex-wrap:wrap;font-weight:700;color:var(--head)}
+.prog{height:10px;background:#E0D6BC;border-radius:99px;overflow:hidden;margin:8px 0 16px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sel),#1D6A72);transition:width .25s}
+.q{background:linear-gradient(180deg,#FCF8EE,#F9F3E2);border:1px solid #E3D8BE;
+border-left:6px solid var(--qbd);border-radius:16px;padding:17px;margin:0 0 14px;
+box-shadow:0 3px 10px rgba(90,74,40,.07)}
+.q h2{font-size:18.5px;margin:0 0 12px;color:var(--head);font-weight:700}
+.meta{font-size:12.5px;color:var(--mut);margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--qbg);color:var(--qbd);border:1px solid #B9CFDE;border-radius:999px;padding:1px 10px;font-weight:700}
+.mark{display:none;margin-left:auto;font-size:14px;font-weight:800;border-radius:999px;padding:2px 13px;border:2px solid}
+.mark.good{display:inline-block;background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+.mark.bad{display:inline-block;background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.mark.blank{display:inline-block;background:var(--note);color:var(--notebd);border-color:var(--notebd)}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;min-height:48px;
+padding:11px 13px;margin:8px 0;background:var(--opt);border:2px solid #DDD2B4;border-radius:13px;
+font:inherit;color:var(--ink);cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.opt:hover{border-color:#B9CFDE;background:#F3EDD8}
 .opt:active{transform:scale(.985)}
 .opt .lt{flex:0 0 28px;height:28px;border-radius:50%;background:var(--qbg);color:var(--qbd);display:grid;place-items:center;font-weight:800}
-.opt.sel{border-color:var(--sel);background:var(--qbg)}
-.opt.sel .lt{background:var(--sel);color:#fff}
+.opt.sel{border-color:var(--sel);background:#DEEAF1}
+.opt.sel .lt{background:var(--sel);color:#F7F3E8}
 .opt.correct{border-color:var(--ok);background:var(--okbg)}
-.opt.correct .lt{background:var(--ok);color:#fff}
+.opt.correct .lt{background:var(--ok);color:#F7F3E8}
 .opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.opt.wrong .lt{background:var(--bad);color:#fff}
+.opt.wrong .lt{background:var(--bad);color:#F7F3E8}
 .opt:disabled{cursor:default;opacity:1;color:var(--ink)}
-.exp{display:none;margin-top:12px;background:var(--note);border:1px solid var(--notebd);border-radius:10px;padding:10px 12px;font-size:15px}
+.exp{display:none;margin-top:12px;background:var(--note);border:1px solid #DEC27F;
+border-left:5px solid var(--notebd);border-radius:12px;padding:11px 13px;font-size:15px}
 .exp b{color:var(--notebd)}
 .src{font-size:12.5px;color:var(--mut);margin-top:8px}
-.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:2px solid var(--qbd);padding:12px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:rgba(246,241,226,.97);
+border-top:2px solid var(--qbd);padding:12px}
 .foot .in{max-width:820px;margin:0 auto;display:flex;gap:10px}
 button.big{flex:1;min-height:54px;border:0;border-radius:14px;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
-#submit{background:var(--ok);color:#fff}
-#again{background:var(--head);color:#fff;display:none}
-#result{display:none;background:var(--card);border:3px solid var(--ok);border-radius:18px;padding:22px;margin:16px 0;text-align:center}
-#result .score{font-size:52px;font-weight:900;color:var(--head);line-height:1.1}
+#submit{background:linear-gradient(135deg,#1E6B34,#2C7A45);color:#F7F3E8;box-shadow:0 6px 16px rgba(30,107,52,.3)}
+#again{background:linear-gradient(135deg,#17456B,#1D6A72);color:#F7F3E8;display:none}
+#result{display:none;background:linear-gradient(180deg,#F2F6E9,#EAF2DF);border:3px solid var(--ok);
+border-radius:20px;padding:24px;margin:16px 0;text-align:center;box-shadow:0 8px 22px rgba(30,107,52,.14)}
+#result .score{font-size:56px;font-weight:800;color:var(--head);line-height:1.1;
+font-family:"Baloo Da 2","Hind Siliguri",sans-serif}
 .stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .stats span{border-radius:10px;padding:8px 14px;font-weight:700}
 .g{background:var(--okbg);color:var(--ok)}.r{background:var(--badbg);color:var(--bad)}.n{background:var(--note);color:var(--notebd)}
 .filters{display:none;gap:8px;margin:14px 0}
-.filters button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--qbd);background:#fff;font:inherit;font-weight:700;cursor:pointer}
-.filters button.on{background:var(--qbd);color:#fff}
-:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.filters button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--qbd);
+background:#F6F0DF;color:var(--head);font:inherit;font-weight:700;cursor:pointer}
+.filters button.on{background:var(--qbd);color:#F7F3E8}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<h1>সমাস কুইজ</h1>
+<span class="kicker">বাংলা ব্যাকরণ পরীক্ষা</span>
+<h1><span class="gold">সমাস</span> কুইজ<span class="under"></span></h1>
 <p>সমাসের ভিডিওটা দেখা শেষ? এবার নিজেকে যাচাই করো। এই পেজের লিংক ভিডিওর description এ দেওয়া আছে, যাতে ভিডিও দেখেই সরাসরি পরীক্ষায় বসতে পারো।</p>
 <p>প্রতিবার পেজে ঢুকলেই প্রশ্নব্যাংক থেকে নতুন করে ১০০ প্রশ্ন সাজানো হয়। তাই বারবার পরীক্ষা দিলে প্রতিবারই নতুন সেট পাবে।</p>
 <p><b>পেজ খোলার সঙ্গে সঙ্গে ৬০ মিনিটের countdown শুরু হবে।</b> উপরের sticky বারে বাকি সময় সবসময় দেখা যাবে। শেষ ৫ মিনিটে সময় লাল হয়ে সতর্ক করবে, আর সময় শেষ হলে উত্তর নিজে নিজে জমা হয়ে নম্বর ও সঠিক উত্তর দেখাবে।</p>
@@ -110,7 +157,7 @@ function selectQuestions(db,rng){
   return out.map(function(q){
     var order=shuffle(q.options.map(function(_,i){return i;}),rng);
     return {id:q.id,q:q.q,options:order.map(function(i){return q.options[i];}),
-      answer:order.indexOf(q.answer),exp:q.exp,source:q.source,pools:q.pools,via:q.via,group:groupKey(q)};
+      answer:order.indexOf(q.answer),exp:q.exp,source:q.source,pools:q.pools,via:q.via,group:groupKey(q),order:order};
   });
 }
 function scoreAttempt(qs,answers){
@@ -141,34 +188,130 @@ function makeSubmitGate(){
     isDone:function(){return done;}
   };
 }
+
+function questionMark(q,answer){
+  if(answer===null||answer===undefined)return 0;
+  return answer===q.answer?1:-0.5;
+}
+function ruleReason(exp){
+  var e=String(exp||'').replace(/^সঠিক উত্তর:.*?।\s*/,'');
+  e=e.replace(/\s*Sheet 6 সমাস প্রশ্ন।$/,'').trim();
+  return e;
+}
+function makeRuleNote(q){
+  var ans=q.options[q.answer];
+  var reason=ruleReason(q.exp);
+  var hay=ans+' '+reason;
+  var analogy;
+  if(/নিত্য/.test(hay)) analogy='এটা মুখস্থের জুটি, ভেঙে বলতে গেলে অন্য শব্দ ধার করতে হয়, নিজের ব্যাসবাক্য হয় না।';
+  else if(/অলুক/.test(hay)) analogy='এখানে আগের শব্দের বিভক্তি লুকায়নি, চোখের সামনেই রয়ে গেছে, সেটাই চেনার চিহ্ন।';
+  else if(/অব্যয়ীভাব/.test(hay)) analogy='শুরুতে উপ, প্রতি, আ জাতীয় ছোট্ট অব্যয়টা বসে পুরো শব্দের অর্থ চালায়, যেন ছোট্ট চালক গাড়ি চালাচ্ছে।';
+  else if(/বহুব্রীহি/.test(hay)) analogy='দুই শব্দ মিলে নিজেদের কথা না বলে তৃতীয় অন্য কারো দিকে আঙুল দেখায়, ব্যাসবাক্যের শেষে যার বা যাতে থাকে।';
+  else if(/দ্বিগু/.test(hay)) analogy='শুরুতে সংখ্যা থাকে আর সব মিলিয়ে একটা সমষ্টি বোঝায়, যেমন তিনটা জিনিস এক ঝুড়িতে।';
+  else if(/দ্বন্দ্ব/.test(hay)) analogy='দুই বন্ধু হাত ধরে দাঁড়িয়ে আছে, দুজনই সমান বড়, মাঝখানে ও বা এবং বসানো যায়।';
+  else if(/উপমিত|উপমান|রূপক/.test(hay)) analogy='এখানে এক জিনিসকে আরেক জিনিসের সঙ্গে তুলনা করা হয়েছে, তুলনাটাই চেনার চিহ্ন।';
+  else if(/মধ্যপদলোপী/.test(hay)) analogy='মাঝখানের একটা শব্দ লুকিয়ে গেছে, ব্যাসবাক্য বললেই লুকানো শব্দটা বেরিয়ে আসে।';
+  else if(/কর্মধারয়/.test(hay)) analogy='একই জিনিসের দুই পরিচয়, পরের পরিচয়টাই আসল, ব্যাসবাক্যে যে বসে।';
+  else if(/তৎপুরুষ|বিভক্তি|দ্বিতীয়া|তৃতীয়া|চতুর্থী|পঞ্চমী|ষষ্ঠী|সপ্তমী/.test(hay)) analogy='আগের শব্দের বিভক্তি, মানে কে, দ্বারা, থেকে, র বা এ, লুকিয়ে গেছে, আর পরের শব্দটাই বড়। ব্যাসবাক্য বললেই লুকানো বিভক্তি ধরা পড়ে।';
+  else if(/উপপদ/.test(hay)) analogy='পরের পদটা কৃৎ প্রত্যয়ে তৈরি, আগের শব্দটা তার গায়ে লেগে থাকে।';
+  else if(/প্রাদি/.test(hay)) analogy='শুরুতে প্র, পরা জাতীয় উপসর্গ বসে অর্থ বদলে দিয়েছে।';
+  else if(/সংক্ষেপ/.test(hay)) analogy='সমাস মানে বড় কথা ছোট করে বলা, দুই বা বেশি পদ মিলে এক পদ হয়ে যায়।';
+  else analogy='ব্যাসবাক্যটা মনে মনে বলো, তারপর দেখো কোন পদের অর্থ সবচেয়ে বড় হয়ে উঠেছে, সেটাই উত্তর ঠিক করে দেয়।';
+  if(!reason||/ব্যাসবাক্য লিখে কোন পদের অর্থ প্রধান তা দেখো/.test(reason)) reason='';
+  var note='সঠিক উত্তর “'+ans+'”।';
+  if(reason) note+=' কারণ: '+reason.replace(/।?$/,'।');
+  note+=' সহজ করে ভাবো: '+analogy;
+  return note;
+}
+
+var STATE_KEY='samasQuizStateV1';
+function serializeState(state){
+  return JSON.stringify({
+    v:1,
+    items:state.qs.map(function(q){return {id:q.id,order:q.order,via:q.via};}),
+    answers:state.answers,
+    deadline:state.deadline,
+    submitted:!!state.submitted,
+    auto:!!state.auto,
+    remainingAtSubmit:(state.remainingAtSubmit===undefined?null:state.remainingAtSubmit)
+  });
+}
+function rebuildQuestions(db,items){
+  var byId={};
+  db.forEach(function(q){byId[q.id]=q;});
+  var out=[];
+  for(var i=0;i<items.length;i++){
+    var src=byId[items[i].id];
+    if(!src)return null;
+    var order=items[i].order;
+    if(!Array.isArray(order)||order.length!==4)return null;
+    var seen={};
+    for(var j=0;j<4;j++){
+      if(order[j]<0||order[j]>3||seen[order[j]])return null;
+      seen[order[j]]=1;
+    }
+    out.push({id:src.id,q:src.q,options:order.map(function(k){return src.options[k];}),
+      answer:order.indexOf(src.answer),exp:src.exp,source:src.source,pools:src.pools,
+      via:items[i].via||'bank',group:groupKey(src),order:order.slice()});
+  }
+  return out;
+}
+function parseState(json,db){
+  var st;
+  try{st=JSON.parse(json);}catch(e){return null;}
+  if(!st||st.v!==1||!Array.isArray(st.items)||st.items.length!==100)return null;
+  if(!Array.isArray(st.answers)||st.answers.length!==100)return null;
+  if(typeof st.deadline!=='number'||!(st.deadline>0))return null;
+  for(var i=0;i<100;i++){
+    var a=st.answers[i];
+    if(a!==null&&(a<0||a>3||Math.floor(a)!==a))return null;
+  }
+  var qs=rebuildQuestions(db,st.items);
+  if(!qs)return null;
+  return {qs:qs,answers:st.answers.slice(),deadline:st.deadline,
+    submitted:!!st.submitted,auto:!!st.auto,
+    remainingAtSubmit:(typeof st.remainingAtSubmit==='number'?st.remainingAtSubmit:null)};
+}
 /*CORE_END*/
 const BN='০১২৩৪৫৬৭৮৯';
 const bn=n=>String(n).replace(/\d/g,d=>BN[d]);
 const letters=['ক','খ','গ','ঘ'];
 const poolName={repeat:'বারবার আসা',important:'গুরুত্বপূর্ণ',recent:'সাম্প্রতিক',bank:'প্রশ্নব্যাংক'};
-const qs=selectQuestions(DB);
-const answers=new Array(qs.length).fill(null);
+let restored=null;
+try{restored=parseState(localStorage.getItem(STATE_KEY),DB);}catch(e){restored=null;}
+const qs=restored?restored.qs:selectQuestions(DB);
+const answers=restored?restored.answers:new Array(qs.length).fill(null);
 let submitted=false;
+let frozenRemaining=restored?restored.remainingAtSubmit:null;
 const submitGate=makeSubmitGate();
-const deadline=Date.now()+QUIZ_SECONDS*1000;
+const deadline=restored?restored.deadline:Date.now()+QUIZ_SECONDS*1000;
+function saveState(extra){
+  try{
+    localStorage.setItem(STATE_KEY,serializeState(Object.assign(
+      {qs:qs,answers:answers,deadline:deadline,submitted:submitted,auto:false,
+       remainingAtSubmit:frozenRemaining},extra||{})));
+  }catch(e){}
+}
+if(!restored)saveState();
 const quiz=document.getElementById('quiz');
 qs.forEach((q,qi)=>{
   const sec=document.createElement('section');sec.className='q';sec.dataset.i=qi;
   const meta=document.createElement('div');meta.className='meta';
-  meta.innerHTML='<span class="chip">'+poolName[q.via]+'</span>';
+  meta.innerHTML='<span class="chip">'+poolName[q.via]+'</span><span class="mark"></span>';
   const h=document.createElement('h2');h.textContent=bn(qi+1)+'. '+q.q;
   sec.append(meta,h);
   q.options.forEach((op,oi)=>{
     const b=document.createElement('button');b.type='button';b.className='opt';
     b.innerHTML='<span class="lt">'+letters[oi]+'</span><span></span>';
+    if(answers[qi]===oi)b.classList.add('sel');
     b.lastChild.textContent=op;
     b.onclick=()=>{if(submitted)return;answers[qi]=oi;
       sec.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));
-      b.classList.add('sel');updateBar();};
+      b.classList.add('sel');updateBar();saveState();};
     sec.appendChild(b);
   });
   const exp=document.createElement('div');exp.className='exp';
-  exp.innerHTML='<b>ব্যাখ্যা:</b> ';exp.append(document.createTextNode(q.exp));
+  exp.innerHTML='<b class="noteLabel"></b> ';exp.append(document.createTextNode(makeRuleNote(q)));
   const src=document.createElement('div');src.className='src';src.textContent='উৎস: '+q.source;
   sec.append(exp,src);quiz.appendChild(sec);
 });
@@ -188,11 +331,18 @@ let tick=null;
 function stopTimer(auto){
   if(tick!==null){clearInterval(tick);tick=null;}
   if(auto){timerEl.textContent='বাকি সময়: '+bn(formatClock(0));timerEl.classList.add('warn');}
+  else if(frozenRemaining!==null){
+    timerEl.textContent='বাকি সময়: '+bn(formatClock(frozenRemaining));
+    timerEl.classList.toggle('warn',timerPhase(frozenRemaining)!=='normal');
+  }
   else renderTimer();
 }
 function submitQuiz(auto){
   if(!submitGate.trySubmit())return false;
-  submitted=true;stopTimer(auto);
+  submitted=true;
+  if(frozenRemaining===null)frozenRemaining=auto?0:remainingSeconds(deadline,Date.now());
+  stopTimer(auto);
+  saveState({submitted:true,auto:auto,remainingAtSubmit:frozenRemaining});
   const r=scoreAttempt(qs,answers);
   qs.forEach((q,qi)=>{
     const sec=quiz.children[qi],opts=sec.querySelectorAll('.opt');
@@ -201,12 +351,19 @@ function submitQuiz(auto){
       else if(oi===answers[qi])b.classList.add('wrong');});
     sec.querySelector('.exp').style.display='block';
     sec.dataset.state=answers[qi]===null?'blank':(answers[qi]===q.answer?'correct':'wrong');
+    const mk=questionMark(q,answers[qi]);
+    const badge=sec.querySelector('.mark');
+    badge.className='mark '+(sec.dataset.state==='correct'?'good':(sec.dataset.state==='wrong'?'bad':'blank'));
+    badge.textContent=mk>0?'+'+bn(1)+' নম্বর':(mk<0?'\u2212'+bn('0.5')+' নম্বর কাটা':bn(0)+' নম্বর (বাদ)');
+    sec.querySelector('.noteLabel').textContent=
+      sec.dataset.state==='correct'?'ঠিক ধরেছো, rule টা মনে রাখো:':
+      (sec.dataset.state==='wrong'?'কেন ভুল হলো, সহজ rule:':'বাদ গেছে, সহজ rule টা শিখে নাও:');
   });
   const res=document.getElementById('result');
   res.style.display='block';
   res.innerHTML=(auto?'<div><b>সময় শেষ। উত্তর নিজে নিজে জমা হয়েছে।</b></div>':'')+'<div>তোমার নম্বর</div><div class="score">'+bn(r.score)+' / '+bn(r.total)+'</div>'+
     '<div class="stats"><span class="g">সঠিক: '+bn(r.correct)+'</span><span class="r">ভুল: '+bn(r.wrong)+' (কাটা '+bn(r.wrong*0.5)+')</span><span class="n">বাদ: '+bn(r.blank)+'</span></div>'+
-    '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। নিচে প্রতিটি প্রশ্নের ব্যাখ্যা আর উৎস দেখে নাও।</p>';
+    '<p>সবুজ রং সঠিক উত্তর। লাল রং তোমার ভুল উত্তর। প্রতি প্রশ্নের উপরে +'+bn(1)+' / \u2212'+bn('0.5')+' / '+bn(0)+' mark badge আছে, আর নিচে সহজ ভাষায় rule note ও উৎস দেখে নাও।</p>';
   document.getElementById('submit').style.display='none';
   document.getElementById('again').style.display='block';
   document.getElementById('filters').style.display='flex';
@@ -225,7 +382,16 @@ tick=setInterval(()=>{if(renderTimer()<=0)submitQuiz(true);},500);
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&!submitted&&renderTimer()<=0)submitQuiz(true);
 });
-document.getElementById('again').onclick=()=>location.reload();
+document.getElementById('again').onclick=()=>{
+  try{localStorage.removeItem(STATE_KEY);}catch(e){}
+  location.reload();
+};
+window.addEventListener('pagehide',()=>{if(!submitted)saveState();});
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+if(restored&&restored.submitted)submitQuiz(restored.auto);
+else if(restored&&remainingSeconds(deadline,Date.now())<=0)submitQuiz(true);
 const fAll=document.getElementById('fAll'),fWrong=document.getElementById('fWrong');
 function setFilter(wrongOnly){
   fAll.classList.toggle('on',!wrongOnly);fWrong.classList.toggle('on',wrongOnly);
